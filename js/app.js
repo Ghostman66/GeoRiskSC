@@ -17,10 +17,16 @@
 // import './cache.js';
 import {normalize as capufeNormalize,candidates as capufeCandidates,rate as capufeRate,total as capufeTotal,dedupe as capufeDedupe,autoResolve as capufeAutoResolve,projectToRoute as capufeProject} from './peajes.js';
 // Datos esenciales: cargan antes de iniciar el mapa.
-const [cemexSitesData, robberyData] = await Promise.all([
-  fetch('./data/cemex-sites.json').then(r=>r.json()),
-  fetch('./data/robbery-states.json').then(r=>r.json())
-]);
+// const [cemexSitesData, robberyData] = await Promise.all([
+//  fetch('./data/cemex-sites.json').then(r=>r.json()),
+//  fetch('./data/robbery-states.json').then(r=>r.json())
+// ]);
+
+const cemexSitesData = [];
+const robberyData = {
+rates:{},
+names:{}
+};
 
 // El catálogo de clientes se difiere hasta que el navegador esté libre o el usuario lo necesite.
 // Esto evita competir con el mapa térmico, la barra superior y los controles durante el arranque.
