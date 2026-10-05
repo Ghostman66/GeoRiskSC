@@ -14,7 +14,7 @@
  * preserve the current production behavior and dependency order.
  */
 
-import './cache.js';
+// import './cache.js';
 import {normalize as capufeNormalize,candidates as capufeCandidates,rate as capufeRate,total as capufeTotal,dedupe as capufeDedupe,autoResolve as capufeAutoResolve,projectToRoute as capufeProject} from './peajes.js';
 // Datos esenciales: cargan antes de iniciar el mapa.
 const [cemexSitesData, robberyData] = await Promise.all([
