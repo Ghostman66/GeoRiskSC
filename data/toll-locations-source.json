@@ -1,0 +1,13 @@
+{
+  "name": "Datos Viales México 2025 — Dataset Geoestadístico",
+  "originalPublisher": "SICT / IMT",
+  "originalPortal": "https://datosviales2020.routedev.mx/",
+  "compilation": "https://github.com/iChocko/Datos-Viales-SICT",
+  "file": "geodata/geojson/light/u2_plazas.geojson",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "compilationOfficial": false,
+  "nationalLocations": 333,
+  "coverage": "333 plazas únicas publicadas en la compilación; no es inventario exhaustivo de todas las plazas mexicanas. Tarifas independientes: CAPUFE / VíaPass.",
+  "checkedAt": "2026-10-01T04:29:06.828697+00:00"
+}

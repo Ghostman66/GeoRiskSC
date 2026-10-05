@@ -1,0 +1,3048 @@
+/**
+ * GeoRisk SC — Application styles
+ * --------------------------------------------------------------------------
+ * Scope: landing, map workspace, routing controls and executive report UI.
+ * Brand palette: CEMEX Blue #0000B3 · CEMEX Red #F22331 · White #FFFFFF.
+ *
+ * Organization
+ *  1. Design tokens / base
+ *  2. Map and search workspace
+ *  3. Routing / NOM-012 controls
+ *  4. Panels, dialogs and utilities
+ *  5. Landing / authentication
+ *  6. Executive report / print
+ */
+
+:root{
+  --cemex:#0b5cab;
+  --red:#e1251b;
+  --ink:#172033;
+  --muted:#667085;
+  --line:#e6e8ec;
+  --panel:rgba(255,255,255,.94);
+  --shadow:0 8px 26px rgba(16,24,40,.17);
+}
+
+*{box-sizing:border-box}
+html,body,#map{width:100%;height:100%;margin:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  overflow:hidden;
+  background:#dfe6e8;
+  color:var(--ink);
+}
+#map{
+  position:fixed;
+  inset:0;
+  background:#dfe6e8;
+}
+
+/* BARRA SUPERIOR */
+.topbar{
+  position:fixed;
+  z-index:1100;
+  top:18px;
+  left:60px;
+  right:60px;
+  min-height:70px;
+  padding:10px 18px;
+  background:var(--panel);
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+.brand{
+  min-width:315px;
+  font-size:26px;
+  line-height:1;
+  font-weight:900;
+  color:var(--cemex);
+}
+.brand small{
+  display:block;
+  margin-top:6px;
+  font-size:15px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.searchbox{
+  flex:1;
+  position:relative;
+  display:flex;
+  gap:12px;
+}
+.searchbox input{
+  flex:1;
+  height:52px;
+  padding:0 20px;
+  border-radius:14px;
+  border:1px solid #d7dce4;
+  font-size:17px;
+  outline:none;
+  background:white;
+}
+.searchbox input:focus{
+  border-color:#7caed7;
+  box-shadow:0 0 0 3px rgba(11,92,171,.10);
+}
+
+button{
+  border:0;
+  border-radius:14px;
+  padding:0 23px;
+  height:52px;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  background:var(--cemex);
+  color:white;
+}
+button.secondary{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid #d7dce4;
+}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.results{
+  display:none;
+  position:absolute;
+  left:0;
+  right:215px;
+  top:59px;
+  background:white;
+  border-radius:13px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  max-height:310px;
+  overflow-y:auto;
+  border:1px solid #e4e7ec;
+}
+.result{
+  padding:11px 14px;
+  border-bottom:1px solid #eee;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.32;
+}
+.result:hover{background:#f4f7fb}
+.result strong{
+  display:block;
+  font-size:14px;
+  color:var(--cemex);
+  margin-bottom:2px;
+}
+
+/* PANEL DERECHO COMPACTO Y SEPARADO DE LA ESCALA */
+.info{
+  position:fixed;
+  z-index:1050;
+  right:118px;      /* deja libre la barra dinámica */
+  top:282px;
+  width:270px;      /* más pequeño */
+  background:var(--panel);
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:0 6px 20px rgba(16,24,40,.15);
+  backdrop-filter:blur(10px);
+}
+.info h2{
+  font-size:15px;
+  line-height:1.15;
+  margin:0 0 5px;
+}
+.info p{
+  font-size:10px;
+  line-height:1.3;
+  color:var(--muted);
+  margin:0 0 7px;
+}
+.metric{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  align-items:center;
+  gap:7px;
+  padding:6px 0;
+  border-top:1px solid var(--line);
+  font-size:10px;
+}
+.metric strong{
+  text-align:right;
+  font-size:10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:7px;
+  color:var(--muted);
+  font-size:9px;
+}
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#1faa59;
+  flex:0 0 auto;
+}
+
+/* LEYENDA */
+.legend{
+  position:fixed;
+  z-index:1050;
+  right:118px;
+  left:auto;
+  top:365px;
+  bottom:auto;
+  width:270px;
+  background:var(--panel);
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:0 6px 20px rgba(16,24,40,.15);
+  backdrop-filter:blur(10px);
+}
+.legend h3{margin:0 0 7px;font-size:15px}
+.legend p{margin:0 0 9px;color:var(--muted);font-size:12px;line-height:1.4}
+.bar{
+  height:14px;
+  border-radius:4px;
+  background:linear-gradient(90deg,
+    #1dbfe4 0%,#21dbc9 12%,#32ea78 26%,#7deb48 40%,
+    #ddec48 52%,#ffe15b 63%,#ffad3c 73%,#ff6a3e 83%,
+    #ef3f4e 91%,#c284a6 97%,#976fae 100%);
+  border:1px solid rgba(0,0,0,.08);
+}
+.scale-labels{
+  display:flex;
+  justify-content:space-between;
+  margin-top:5px;
+  font-size:10px;
+  color:var(--muted);
+}
+.range-line{
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  font-size:11px;
+  font-weight:800;
+}
+.ira{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* ESCALA DINÁMICA VERTICAL */
+.elev-scale{
+  position:fixed;
+  right:12px;
+  top:102px;
+  z-index:1040;
+  width:86px;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+  border:1px solid rgba(0,0,0,.22);
+  background:#fff;
+}
+.elev-scale .scale-title{
+  height:31px!important;
+  justify-content:center!important;
+  background:#fff!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  text-align:center;
+  padding:0 4px!important;
+}
+.elev-scale .scale-row{
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0 6px;
+  font-weight:800;
+  font-size:11px;
+  color:#111;
+  text-shadow:0 1px 1px rgba(255,255,255,.55);
+}
+
+/* PANEL DE RUTA */
+.route-panel{
+  position:fixed;
+  z-index:1050;
+  left:22px;
+  top:122px;
+  width:335px;
+  max-height:calc(100vh - 150px);
+  overflow:auto;
+  background:var(--panel);
+  border-radius:14px;
+  padding:13px 14px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+}
+.route-panel h3{
+  margin:0 0 8px;
+  font-size:14px;
+}
+.route-panel input{
+  width:100%;
+  height:34px;
+  margin-bottom:7px;
+  padding:0 10px;
+  border:1px solid #d7dce4;
+  border-radius:9px;
+  font-size:11px;
+}
+.route-panel button{
+  width:100%;
+  height:36px;
+  padding:0 10px;
+  font-size:11px;
+  border-radius:9px;
+}
+.route-panel small{
+  display:block;
+  margin-top:7px;
+  font-size:9px;
+  color:var(--muted);
+  line-height:1.3;
+}
+
+.cemex-dot{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#fff;
+  border:5px solid var(--red);
+  box-shadow:0 2px 8px rgba(0,0,0,.38);
+}
+
+.popup-title{
+  font-weight:900;
+  color:var(--cemex);
+  font-size:14px;
+  margin-bottom:5px;
+}
+.popup-line{
+  font-size:12px;
+  margin:3px 0;
+}
+.leaflet-popup-content-wrapper{border-radius:13px}
+.leaflet-control-layers,.leaflet-bar{
+  box-shadow:0 3px 14px rgba(0,0,0,.22)!important;
+  border:0!important;
+}
+
+@media(max-width:950px){
+  .topbar{
+    left:15px;
+    right:15px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:9px;
+  }
+  .brand{min-width:0;font-size:21px}
+  .brand small{font-size:13px}
+  .results{right:0}
+
+  .info{
+    top:auto;
+    right:10px;
+    bottom:142px;
+    width:min(280px,calc(100% - 20px));
+  }
+
+  .legend{
+    left:10px;
+    right:auto;
+    top:auto;
+    bottom:10px;
+    width:min(335px,calc(100% - 20px));
+  }
+
+  .route-panel{
+    display:none;
+  }
+
+  .elev-scale{
+    display:none;
+  }
+}
+
+
+.route-actions{
+  display:grid;
+  grid-template-columns:1fr 38px;
+  gap:7px;
+}
+
+.route-clear{
+  padding:0;
+  background:#fff;
+  color:#667085;
+  border:1px solid #d7dce4;
+  font-size:22px;
+  line-height:1;
+}
+
+.route-result{
+  margin-top:8px;
+  padding:8px 9px;
+  border-radius:9px;
+  background:rgba(244,247,251,.94);
+  border:1px solid #e3e8ef;
+  color:#475467;
+  font-size:10px;
+  line-height:1.35;
+}
+
+.route-result strong{
+  color:#172033;
+}
+
+.route-result.error{
+  background:#fff3f2;
+  border-color:#f2c8c4;
+  color:#9b2c24;
+}
+
+.route-result.loading{
+  color:#0b5cab;
+}
+
+.route-start-icon,
+.route-end-icon{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+
+.route-start-icon{ background:#0b5cab; }
+.route-end-icon{ background:#e1251b; }
+
+
+.route-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+}
+.route-panel h3{
+  margin:0;
+  font-size:15px;
+}
+.route-subtitle{
+  display:block;
+  margin-top:2px;
+  color:#667085;
+  font-size:9px;
+  line-height:1.25;
+}
+.route-label{
+  display:block;
+  margin:5px 0 3px;
+  font-size:9px;
+  font-weight:800;
+  color:#475467;
+}
+.route-panel select{
+  width:100%;
+  height:34px;
+  padding:0 8px;
+  border:1px solid #d7dce4;
+  border-radius:9px;
+  background:#fff;
+  color:#172033;
+  font-size:10px;
+  outline:none;
+}
+.nom-grid{
+  display:grid;
+  grid-template-columns:1.45fr .8fr;
+  gap:7px;
+}
+.nom-grid-4{
+  grid-template-columns:repeat(4,1fr);
+}
+.nom-grid-4 input{
+  text-align:center;
+  padding:0 4px;
+}
+.nom-result{
+  margin:8px 0;
+  padding:8px 9px;
+  border-radius:9px;
+  background:#f7f9fc;
+  border:1px solid #e4e7ec;
+  color:#475467;
+  font-size:9px;
+  line-height:1.35;
+}
+.nom-result.ok{
+  background:#effaf3;
+  border-color:#bfe5ca;
+  color:#166534;
+}
+.nom-result.warn{
+  background:#fff8e7;
+  border-color:#f0d58a;
+  color:#805b10;
+}
+.nom-result.bad{
+  background:#fff1f0;
+  border-color:#efc5c1;
+  color:#9b2c24;
+}
+.ira-mini-legend{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:4px 8px;
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px solid #e6e8ec;
+  font-size:8.5px;
+  color:#475467;
+}
+.ira-mini-legend span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.ira-mini-legend i,
+.ira-table .swatch{
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  display:inline-block;
+  flex:0 0 auto;
+}
+.ira0{background:#0088ff}
+.ira1{background:#22c55e}
+.ira2{background:#ffdf00}
+.ira3{background:#ff7900}
+.ira4{background:#e32636}
+.ira5{background:#8b24d6}
+.legal-note{
+  display:block;
+  margin-top:8px;
+  font-size:8px!important;
+  color:#667085!important;
+  line-height:1.3!important;
+}
+.ira-summary{
+  margin-top:8px;
+  padding:8px;
+  border-radius:9px;
+  background:#fff;
+  border:1px solid #e4e7ec;
+}
+.ira-dominant{
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+.ira-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:8.5px;
+}
+.ira-table td{
+  padding:3px 2px;
+  border-top:1px solid #eef0f3;
+  text-align:right;
+}
+.ira-table td:first-child{
+  text-align:left;
+}
+.route-result{
+  max-height:260px;
+  overflow:auto;
+}
+
+
+.legend h3{font-size:13px;margin:0 0 4px}
+.legend p{font-size:9px;margin:0 0 7px;line-height:1.3}
+.legend .bar{height:11px}
+.legend .scale-labels{font-size:8px;margin-top:3px}
+.legend .range-line{font-size:9px;margin-top:5px}
+.legend .ira{font-size:8px;margin-top:7px;padding-top:7px;line-height:1.3}
+
+
+/* LEYENDA FINAL: inferior izquierda, más compacta */
+.legend{
+  left:22px !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:22px !important;
+  width:245px !important;
+  padding:10px 12px !important;
+  border-radius:12px !important;
+}
+
+.legend h3{
+  font-size:11px !important;
+  margin:0 0 3px !important;
+}
+
+.legend p{
+  font-size:8px !important;
+  margin:0 0 5px !important;
+  line-height:1.25 !important;
+}
+
+.legend .bar{
+  height:8px !important;
+}
+
+.legend .scale-labels{
+  font-size:7px !important;
+  margin-top:2px !important;
+}
+
+.legend .range-line{
+  font-size:8px !important;
+  margin-top:4px !important;
+}
+
+.legend .ira{
+  font-size:7px !important;
+  margin-top:5px !important;
+  padding-top:5px !important;
+  line-height:1.25 !important;
+}
+
+@media(max-width:950px){
+  .legend{
+    left:10px !important;
+    bottom:10px !important;
+    width:225px !important;
+  }
+}
+
+
+/* LEYENDA FINAL: inferior derecha, compacta */
+.legend{
+  left:auto !important;
+  right:22px !important;
+  top:auto !important;
+  bottom:22px !important;
+  width:245px !important;
+  padding:10px 12px !important;
+  border-radius:12px !important;
+}
+
+@media(max-width:950px){
+  .legend{
+    left:auto !important;
+    right:10px !important;
+    bottom:10px !important;
+    width:225px !important;
+  }
+}
+
+#mexicoBtn{
+  height:100%;
+  min-width:92px;
+  border:1px solid #d9e0e7;
+  border-radius:18px;
+  background:#ffffff;
+  color:#142033;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  padding:0 18px;
+}
+#mexicoBtn:hover{background:#f5f8fb}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+/* =========================================================
+   GEORISK SC - PORTADA REALMENTE SEPARADA DEL MAPA
+   ========================================================= */
+
+/* Mientras el usuario no inicia sesión, el mapa NO se ve. */
+body.gr-locked > *:not(#georiskGate):not(#grLogout):not(script):not(style){
+  visibility:hidden !important;
+}
+
+#georiskGate{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(420px,.82fr);
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background:#082943;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+#georiskGate.is-hidden{
+  display:none !important;
+}
+
+.gr-hero{
+  position:relative;
+  min-width:0;
+  background-image:url('../assets/embedded-1.jpg');
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+
+/* Ligero sombreado SOLO para conservar legibilidad del hero, sin apagar el camión. */
+.gr-hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    rgba(3,27,48,.08) 0%,
+    rgba(3,27,48,.04) 58%,
+    rgba(3,27,48,.20) 100%
+  );
+  pointer-events:none;
+}
+
+.gr-login-side{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:38px;
+  background:
+    radial-gradient(circle at 70% 15%,rgba(42,102,148,.18),transparent 30%),
+    linear-gradient(180deg,#082943 0%,#0a3555 100%);
+  border-left:1px solid rgba(255,255,255,.08);
+}
+
+.gr-login-side:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+  opacity:.14;
+  pointer-events:none;
+}
+
+.gr-card{
+  position:relative;
+  z-index:2;
+  width:min(100%,500px);
+  padding:44px 42px 34px;
+  border-radius:24px;
+  color:#fff;
+  background:linear-gradient(180deg,rgba(17,58,91,.94),rgba(11,47,76,.97));
+  border:1px solid rgba(255,255,255,.17);
+  box-shadow:0 28px 70px rgba(0,0,0,.30);
+}
+
+.gr-card .eyebrow{
+  text-align:center;
+  margin-bottom:8px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#9fb8cc;
+  font-weight:800;
+}
+
+.gr-card h2{
+  margin:0;
+  text-align:center;
+  font-size:30px;
+  font-weight:400;
+}
+
+.gr-card h1{
+  margin:5px 0 10px;
+  text-align:center;
+  font-size:48px;
+  line-height:1;
+  letter-spacing:-1.5px;
+}
+
+.gr-card h1 .sc{color:#ff2746}
+
+.gr-card .subtitle{
+  text-align:center;
+  color:#c6d4df;
+  margin-bottom:28px;
+  font-size:14px;
+}
+
+.gr-field{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  height:58px;
+  margin-top:14px;
+  padding:0 15px;
+  border-radius:12px;
+  background:#f4f7fa;
+  color:#17364f;
+}
+
+.gr-field span{
+  width:22px;
+  text-align:center;
+  color:#55738b;
+}
+
+.gr-field input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#183750;
+  font-size:14px;
+}
+
+.gr-main-btn{
+  width:100%;
+  height:58px;
+  margin-top:20px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#0758ad,#0874d8);
+  color:white;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,63,130,.28);
+}
+
+.gr-divider{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  margin:22px 0;
+  color:#ccd8e2;
+  font-size:11px;
+}
+.gr-divider:before,.gr-divider:after{
+  content:"";
+  height:1px;
+  background:rgba(255,255,255,.22);
+}
+
+.gr-ms{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:12px;
+  background:#f7f9fb;
+  color:#18364e;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.gr-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+  color:#c8d5df;
+  font-size:10px;
+}
+
+.gr-row label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.gr-note{
+  margin-top:16px;
+  text-align:center;
+  color:#9fb1bf;
+  font-size:8px;
+  line-height:1.45;
+}
+
+.gr-msg{
+  min-height:16px;
+  margin-top:9px;
+  text-align:center;
+  color:#ffd3d9;
+  font-size:10px;
+}
+
+/* Cerrar sesión en una zona limpia: centro inferior.
+   No se cruza con Inicio, buscador, escala ni leyenda inferior derecha. */
+#grLogout{
+  position:fixed;
+  z-index:1250;
+  left:50%;
+  right:auto;
+  top:auto;
+  bottom:22px;
+  transform:translateX(-50%);
+  padding:9px 14px;
+  border:1px solid rgba(0,72,128,.16);
+  border-radius:10px;
+  background:rgba(255,255,255,.95);
+  color:#0b5cab;
+  font-size:10px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 5px 16px rgba(0,0,0,.14);
+}
+
+#grLogout.hidden{display:none!important}
+
+@media(max-width:980px){
+  #georiskGate{
+    grid-template-columns:1fr;
+    overflow:auto;
+  }
+  .gr-hero{
+    min-height:46vh;
+    background-position:center 58%;
+  }
+  .gr-login-side{
+    min-height:54vh;
+    padding:24px;
+  }
+  .gr-card{
+    padding:30px 24px 25px;
+  }
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.cemex-site-marker{position:relative;width:42px;height:48px}
+.cemex-site-circle{
+ position:absolute;left:1px;top:0;width:40px;height:40px;border-radius:50%;
+ background:#fff;border:2px solid #0b5cab;box-shadow:0 3px 10px rgba(0,0,0,.30);
+ display:flex;align-items:center;justify-content:center
+}
+.cemex-bars{position:relative;width:25px;height:21px}
+.cemex-bars .bar{position:absolute;top:1px;width:8px;height:20px;transform:skew(-30deg);border-radius:1px}
+.cemex-bars .red{left:4px;background:#f22331}
+.cemex-bars .blue{left:14px;background:#0000b3}
+.cemex-site-tip{
+ position:absolute;left:17px;top:35px;width:10px;height:10px;background:#0b5cab;
+ transform:rotate(45deg);border-right:2px solid #fff;border-bottom:2px solid #fff
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.security-control{position:fixed;z-index:1080;right:118px;left:auto;top:122px;bottom:auto;width:270px;padding:10px 12px;background:rgba(255,255,255,.94);border:1px solid #dfe5eb;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);font:10px/1.35 Arial;color:#243447;backdrop-filter:blur(8px)}
+.security-title{font-size:11px;font-weight:900;color:#15395a;margin-bottom:6px}
+.security-control label{display:flex;align-items:center;gap:6px;margin:4px 0;cursor:pointer}
+.security-note{margin-top:6px;color:#697b8c;font-size:8px;line-height:1.3}
+.risk-badge{display:inline-block;padding:3px 7px;border-radius:999px;font-weight:900;font-size:9px}
+.risk-good{background:#e7f8ee;color:#17683a}.risk-warn{background:#fff4d7;color:#8a5a00}.risk-high{background:#ffe4e4;color:#a21d1d}
+.weather-box{margin-top:7px;padding:7px 8px;border:1px solid #e4e8ed;border-radius:8px;background:#f8fafc;font-size:8.5px;line-height:1.35}
+@media(max-width:950px){.security-control{right:10px;left:auto;top:105px;bottom:auto;width:225px}}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.security-control{
+  box-shadow:0 8px 24px rgba(16,24,40,.16)!important;
+}
+.security-title:before{
+  content:"⚠ ";
+  color:#7b2637;
+}
+.info{
+  transition:top .2s ease;
+}
+@media(max-height:760px){
+  .security-control{
+    top:105px!important;
+  }
+  .info{
+    top:255px!important;
+  }
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+#exportBtn{
+  height:100%;
+  min-width:102px;
+  border:1px solid #0b5cab;
+  border-radius:18px;
+  background:#0b5cab;
+  color:#fff;
+  font-weight:900;
+  font-size:13px;
+  cursor:pointer;
+  padding:0 18px;
+}
+#exportBtn:disabled{opacity:.45;cursor:not-allowed}
+
+.rnc-config{
+  margin-top:8px;
+  padding-top:7px;
+  border-top:1px solid #e6ebf0;
+}
+.rnc-config summary{
+  cursor:pointer;
+  font-weight:800;
+  color:#345;
+}
+.rnc-row{
+  display:flex;
+  gap:6px;
+  margin-top:6px;
+}
+.rnc-row input{
+  flex:1;
+  min-width:0;
+  height:28px;
+  border:1px solid #d5dde5;
+  border-radius:7px;
+  padding:0 7px;
+  font-size:8.5px;
+}
+.rnc-row button{
+  border:0;
+  border-radius:7px;
+  background:#eaf2f9;
+  color:#0b5cab;
+  font-weight:800;
+  font-size:8px;
+  padding:0 8px;
+  cursor:pointer;
+}
+.report-toast{
+  position:fixed;
+  z-index:99999;
+  left:50%;
+  top:90px;
+  transform:translateX(-50%);
+  background:#0c2d49;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+  font:800 10px Arial;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.rnc-route-summary{
+  margin-top:8px;
+  padding:8px 9px;
+  border:1px solid #dfe5eb;
+  border-radius:9px;
+  background:#f8fafc;
+  color:#334155;
+  font-size:8.6px;
+  line-height:1.35;
+}
+.rnc-title{
+  font-weight:900;
+  color:#0b5cab;
+  font-size:9.5px;
+  margin-bottom:5px;
+}
+.rnc-chip{
+  display:inline-block;
+  margin:2px 3px 2px 0;
+  padding:3px 5px;
+  border-radius:6px;
+  background:#eaf2f9;
+  color:#173d60;
+  font-weight:800;
+}
+.rnc-official{
+  color:#17683a;
+  font-weight:900;
+}
+.rnc-fallback{
+  color:#8a5a00;
+  font-weight:900;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.nomroad-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start;padding:6px 0;border-top:1px solid #edf0f3}
+.nomroad-name{font-weight:800;color:#25364a}
+.nomroad-meta{font-size:7.8px;color:#667085;margin-top:2px}
+.nomroad-status{font-size:7.8px;font-weight:900;border-radius:7px;padding:4px 6px;white-space:nowrap}
+.nom-ok{background:#e6f5ec;color:#17683a}
+.nom-no{background:#fdebec;color:#a51d2d}
+.nom-warn{background:#fff3dd;color:#8a5a00}
+.nom-class{display:inline-block;background:#0b5cab;color:#fff;border-radius:5px;padding:2px 5px;font-weight:900;margin-right:4px}
+.nom-summary{margin-top:6px;padding:6px;border-radius:7px;background:#eef4f8;font-size:8px}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.cargo-route-options,.toll-summary{margin-top:8px;padding:8px 9px;border:1px solid #dfe5eb;border-radius:9px;background:#fff;font-size:8.5px;line-height:1.35}
+.cargo-route-card{border:1px solid #dde5ec;border-radius:8px;padding:7px;margin:5px 0;cursor:pointer;background:#f8fafc;transition:.15s}
+.cargo-route-card:hover{border-color:#0b5cab;background:#f1f7fc}
+.cargo-route-card.active{border:2px solid #0b5cab;background:#eaf3fb}
+.cargo-route-name{font-weight:900;color:#123f65;font-size:9px}
+.cargo-route-metrics{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px;color:#4b6073}
+.cargo-badge{display:inline-block;border-radius:10px;padding:2px 6px;font-weight:900;font-size:7px}
+.cargo-ok{background:#e6f5ec;color:#17683a}.cargo-warn{background:#fff3dd;color:#8a5a00}.cargo-info{background:#eaf2f9;color:#0b5cab}
+.toll-row,.imt-click-row{display:grid;grid-template-columns:1fr auto;gap:7px;padding:6px 2px;border-top:1px solid #edf0f3;cursor:pointer}
+.toll-row:hover,.imt-click-row:hover{background:#f3f7fa}
+.toll-price{font-weight:900;color:#173d60}
+.alt-route-line{pointer-events:auto}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+/* ============================================================
+   LAYOUT ANCLADO — NO PERMITE QUE BREAKPOINTS MUEVAN PANELES
+   ============================================================ */
+
+/* Barra: misma zona superior de siempre, compacta para que quepa Mapa */
+.topbar{
+  position:fixed!important;
+  z-index:1100!important;
+  top:18px!important;
+  left:60px!important;
+  right:60px!important;
+  min-height:70px!important;
+  height:auto!important;
+  padding:10px 18px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:14px!important;
+  overflow:visible!important;
+}
+.brand{
+  min-width:300px!important;
+  width:auto!important;
+  font-size:26px!important;
+}
+.searchbox{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+.searchbox input{
+  flex:1 1 auto!important;
+  min-width:180px!important;
+  height:52px!important;
+}
+.searchbox button{
+  flex:0 0 auto!important;
+  height:52px!important;
+  padding:0 14px!important;
+  white-space:nowrap!important;
+  font-size:14px!important;
+}
+#mexicoBtn{min-width:82px!important;padding:0 12px!important}
+#mapFocusBtn{min-width:74px!important;padding:0 12px!important}
+#exportBtn{min-width:92px!important;padding:0 12px!important}
+#homeBtn{min-width:78px!important;padding:0 12px!important}
+
+/* Posiciones EXACTAS de paneles */
+.route-panel{
+  display:block!important;
+  position:fixed!important;
+  z-index:1050!important;
+  left:22px!important;
+  right:auto!important;
+  top:122px!important;
+  bottom:auto!important;
+  width:335px!important;
+  max-width:335px!important;
+  max-height:calc(100vh - 150px)!important;
+  overflow:auto!important;
+}
+
+.security-control{
+  display:block!important;
+  position:fixed!important;
+  z-index:1080!important;
+  left:auto!important;
+  right:118px!important;
+  top:122px!important;
+  bottom:auto!important;
+  width:270px!important;
+  max-width:270px!important;
+}
+
+.info{
+  display:block!important;
+  position:fixed!important;
+  z-index:1050!important;
+  left:auto!important;
+  right:118px!important;
+  top:282px!important;
+  bottom:auto!important;
+  width:270px!important;
+  max-width:270px!important;
+}
+
+.legend{
+  display:block!important;
+  position:fixed!important;
+  z-index:1050!important;
+  left:auto!important;
+  right:22px!important;
+  top:auto!important;
+  bottom:22px!important;
+  width:245px!important;
+  max-width:245px!important;
+}
+
+.elev-scale{
+  display:block!important;
+  position:fixed!important;
+  right:12px!important;
+  left:auto!important;
+  top:102px!important;
+  bottom:auto!important;
+  width:86px!important;
+}
+
+/* Ignorar reglas responsive antiguas que cambiaban lados/ocultaban paneles */
+@media(max-width:950px){
+  .topbar{
+    left:18px!important;
+    right:18px!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  .brand{
+    min-width:235px!important;
+    font-size:21px!important;
+  }
+  .brand small{font-size:12px!important}
+  .searchbox{gap:5px!important}
+  .searchbox input{min-width:130px!important;padding:0 12px!important;font-size:14px!important}
+  .searchbox button{padding:0 8px!important;font-size:12px!important}
+  #mexicoBtn{min-width:64px!important}
+  #mapFocusBtn{min-width:58px!important}
+  #exportBtn{min-width:74px!important}
+  #homeBtn{min-width:62px!important}
+
+  .route-panel{
+    display:block!important;
+    left:14px!important;
+    right:auto!important;
+    top:112px!important;
+    bottom:auto!important;
+    width:300px!important;
+    max-width:300px!important;
+  }
+  .security-control{
+    left:auto!important;
+    right:104px!important;
+    top:112px!important;
+    bottom:auto!important;
+    width:240px!important;
+    max-width:240px!important;
+  }
+  .info{
+    left:auto!important;
+    right:104px!important;
+    top:264px!important;
+    bottom:auto!important;
+    width:240px!important;
+    max-width:240px!important;
+  }
+  .legend{
+    left:auto!important;
+    right:18px!important;
+    top:auto!important;
+    bottom:18px!important;
+    width:225px!important;
+    max-width:225px!important;
+  }
+  .elev-scale{
+    display:block!important;
+    right:8px!important;
+    top:102px!important;
+    width:82px!important;
+  }
+}
+
+/* Minimización: conserva el mismo anclaje */
+.gr-panel{position:fixed!important}
+.gr-min{
+  position:absolute!important;
+  top:8px!important;
+  right:8px!important;
+  z-index:80!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  max-width:24px!important;
+  padding:0!important;
+  border:1px solid #d7e0e8!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#31516c!important;
+  font:900 14px/1 Arial!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  cursor:pointer!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.08)!important;
+}
+.gr-panel.gr-minimized{
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:11px!important;
+}
+.gr-panel.gr-minimized > *:not(.gr-min){display:none!important}
+.gr-panel.gr-minimized .gr-min{
+  top:9px!important;
+  right:9px!important;
+}
+
+/* Ocultar temporalmente sin cambiar coordenadas */
+body.gr-map-only .gr-map-hide{display:none!important}
+#mapFocusBtn.gr-active{
+  background:#0b5cab!important;
+  color:#fff!important;
+  border-color:#0b5cab!important;
+}
+#grRestorePanels{
+  position:fixed;
+  z-index:6000;
+  right:20px;
+  bottom:20px;
+  display:none;
+  border:0;
+  border-radius:22px;
+  background:#0b5cab;
+  color:#fff;
+  padding:10px 15px;
+  font:900 11px Arial;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+body.gr-map-only #grRestorePanels{display:block!important}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+#rncRouteSummary,#cargoRouteOptions,#tollSummary{
+  display:block!important;
+  margin-top:8px!important;
+}
+#rncRouteSummary .rnc-title,
+#cargoRouteOptions .rnc-title,
+#tollSummary .rnc-title{
+  color:#0b5cab!important;
+  font-weight:900!important;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.nom-policy-box{
+  margin-top:8px;
+  padding:8px;
+  border:1px solid #dfe5eb;
+  border-radius:9px;
+  background:#f8fafc;
+}
+.nom-policy-title{
+  color:#0b5cab;
+  font-weight:900;
+  font-size:8.5px;
+  margin-bottom:5px;
+}
+#nomRoutePolicy{
+  width:100%;
+  height:32px;
+  border:1px solid #d5dde5;
+  border-radius:7px;
+  background:#fff;
+  color:#25364a;
+  font-size:8.5px;
+  font-weight:700;
+  padding:0 6px;
+}
+.nom-policy-note{
+  margin-top:5px;
+  color:#667085;
+  font-size:7.4px;
+  line-height:1.3;
+}
+.nom-route-badge{
+  display:inline-block;
+  margin-top:4px;
+  border-radius:8px;
+  padding:3px 6px;
+  font-weight:900;
+  font-size:7px;
+}
+.nom-route-ok{background:#e6f5ec;color:#17683a}
+.nom-route-no{background:#fdebec;color:#a51d2d}
+.nom-route-partial{background:#fff3dd;color:#8a5a00}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+#sakbeStatus.api-ok{color:#17683a;font-weight:800}
+#sakbeStatus.api-bad{color:#a51d2d;font-weight:800}
+#sakbeStatus.api-off{color:#667085}
+.slope-note{
+  margin-top:6px;padding:6px 7px;border-radius:7px;background:#eef4f8;
+  color:#39536b;font-size:7.8px;line-height:1.35
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.cemex-origin-count{
+  position:absolute;left:50%;top:106px;transform:translateX(-50%);
+  z-index:1195;background:rgba(4,34,66,.88);color:#fff;
+  border:1px solid rgba(255,255,255,.28);border-radius:12px;
+  padding:7px 12px;font:700 12px/1.1 Arial,sans-serif;
+  box-shadow:0 5px 16px rgba(0,0,0,.16);pointer-events:none;
+}
+@media(max-width:900px){.cemex-origin-count{display:none}}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.toll-summary{
+  margin-top:8px;
+  border:1px solid #dce5ef;
+  background:#fff;
+  border-radius:10px;
+  padding:8px;
+}
+.toll-headline{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+  margin-bottom:6px;
+}
+.toll-vehicle-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#eaf3fb;
+  color:#0b5cab;
+  font-size:7.5px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.toll-total-card{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  align-items:center;
+  padding:7px 8px;
+  margin:5px 0 7px;
+  border-radius:9px;
+  background:#f2f7fc;
+  border:1px solid #d8e5f1;
+  font-size:9px;
+}
+.toll-total-card strong{
+  color:#0b5cab;
+  font-size:12px;
+}
+.toll-source-note{
+  margin-top:6px;
+  color:#667085;
+  font-size:7.2px;
+  line-height:1.3;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+:root{--grx-blue:#0b5cab;--grx-line:#d7e2ed}
+#georiskGate{height:100dvh!important;min-height:100dvh!important;background:#082943!important}
+.gr-hero{
+  background-image:url("../assets/embedded-2.jpg")!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-color:#082943!important;
+  min-height:100%!important;overflow:hidden!important;
+}
+.gr-hero:after{display:none!important}
+.grx-gerencias{
+  position:absolute;left:2.2%;right:1.5%;bottom:1.55%;z-index:5;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:.75%;pointer-events:none;
+}
+.grx-g{
+  height:42px;border-radius:0 0 8px 8px;
+  background:linear-gradient(180deg,rgba(3,49,88,.94),rgba(4,37,68,.98));
+  border:1px solid rgba(98,181,246,.58);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;overflow:hidden;
+}
+.grx-g b{font-size:7.2px;line-height:1.05;white-space:nowrap}
+.grx-g span{font-size:6.2px;color:#cce8ff;margin-top:2px;white-space:nowrap}
+.gr-login-side{overflow:auto!important;padding:26px!important}
+.gr-card{margin:auto 0!important}
+@media(max-height:770px){.gr-card{transform:scale(.9);transform-origin:center center}.grx-g{height:37px}}
+
+/* Barra superior */
+.grx-brand-main{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.grx-cemex-logo{width:48px;height:30px;flex:0 0 auto}
+.brand small{margin-left:57px}
+.grx-icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.searchbox button,#routeBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+
+/* Logout arriba */
+#grLogout{
+  position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  transform:none!important;width:46px!important;min-width:46px!important;height:52px!important;
+  padding:0!important;margin:0!important;border:1px solid #d7dce4!important;border-radius:14px!important;
+  background:#fff!important;color:var(--grx-blue)!important;box-shadow:none!important;font-size:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#grLogout.hidden{display:none!important}
+#grLogout .grx-icon{width:20px;height:20px}
+
+/* Ruta a la izquierda */
+.route-panel{left:18px!important;top:112px!important;width:335px!important;right:auto!important}
+
+/* Dos cuadros convertidos en iconos */
+.security-control,.info{display:none!important}
+.security-control.grx-open{display:block!important;right:118px!important;left:auto!important;top:160px!important;width:270px!important}
+.info.grx-open{display:block!important;right:118px!important;left:auto!important;top:250px!important;width:270px!important}
+#grxSideDock{position:fixed;z-index:1125;right:118px;top:160px;display:flex;flex-direction:column;gap:10px}
+#grxSideDock button,#grxFullscreenBtn{
+  width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+  border:1px solid var(--grx-line)!important;border-radius:12px!important;background:#fff!important;
+  color:var(--grx-blue)!important;box-shadow:0 5px 18px rgba(16,24,40,.16)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#grxSideDock .grx-icon,#grxFullscreenBtn .grx-icon{width:21px;height:21px}
+#grxFullscreenBtn{position:fixed!important;z-index:1126!important;right:118px!important;top:104px!important}
+
+/* Escala y colorimetría siempre visibles */
+.legend{display:block!important;right:118px!important;left:auto!important;top:auto!important;bottom:24px!important;width:245px!important;max-width:245px!important}
+.elev-scale{display:block!important;right:12px!important;top:102px!important;width:86px!important}
+.leaflet-bottom.leaflet-right{right:8px!important;bottom:8px!important}
+.leaflet-control-layers{margin-bottom:58px!important}
+
+/* Pantalla completa */
+body.grx-fullscreen #map{z-index:12000!important}
+body.grx-fullscreen #grxFullscreenBtn{z-index:13050!important;top:18px!important;right:18px!important}
+body.grx-fullscreen .topbar,
+body.grx-fullscreen .route-panel,
+body.grx-fullscreen .security-control,
+body.grx-fullscreen .info,
+body.grx-fullscreen .legend,
+body.grx-fullscreen #grxSideDock,
+body.grx-fullscreen #grLogout{visibility:hidden!important;pointer-events:none!important}
+body.grx-fullscreen .elev-scale{z-index:13020!important;right:18px!important;top:76px!important}
+
+@media(max-width:980px){
+  #georiskGate{grid-template-columns:1fr!important;overflow:auto!important;height:auto!important}
+  .gr-hero{min-height:68vh!important;background-size:cover!important}
+  .grx-gerencias{display:none}
+  .route-panel{left:10px!important;top:106px!important;width:300px!important;display:block!important}
+  #grxSideDock,#grxFullscreenBtn{right:100px!important}
+  .legend{right:100px!important}
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+/* Marca superior más compacta */
+.brand{
+  min-width:245px!important;
+  max-width:285px!important;
+}
+.grx-brand-main{
+  gap:8px!important;
+  white-space:nowrap!important;
+  font-size:23px!important;
+  line-height:1!important;
+}
+.grx-brand-main span{
+  display:inline-flex!important;
+  align-items:baseline!important;
+  gap:4px!important;
+}
+.grx-brand-main b{
+  color:#e1251b!important;
+  font-weight:900!important;
+}
+.grx-cemex-logo{
+  width:42px!important;
+  height:27px!important;
+}
+.brand small{
+  margin-left:50px!important;
+  margin-top:5px!important;
+  font-size:12px!important;
+  line-height:1.05!important;
+  white-space:normal!important;
+}
+
+/* Icono oficial-estilo Microsoft 2x2 */
+#grMsBtn{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+.ms-logo{
+  width:18px;
+  height:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:2px;
+  flex:0 0 auto;
+}
+.ms-logo i:nth-child(1){background:#f25022}
+.ms-logo i:nth-child(2){background:#7fba00}
+.ms-logo i:nth-child(3){background:#00a4ef}
+.ms-logo i:nth-child(4){background:#ffb900}
+
+/* Evita desbordamiento de la barra superior */
+.topbar{gap:12px!important}
+.searchbox{gap:10px!important}
+#searchBtn,#mexicoBtn,#mapFocusBtn,#exportBtn,#homeBtn,#grLogout{
+  padding-left:16px!important;
+  padding-right:16px!important;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+#grCreditsBtn{
+  position:fixed!important;z-index:1126!important;
+  right:118px!important;top:328px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+  border:1px solid #d7e2ed!important;border-radius:12px!important;background:#fff!important;
+  color:#0b5cab!important;box-shadow:0 5px 18px rgba(16,24,40,.16)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#grCreditsBtn .grx-icon{width:21px;height:21px}
+#grCreditsPanel{
+  display:none;position:fixed;z-index:1180;right:118px;top:150px;
+  width:360px;max-height:650px;overflow:auto;
+  background:rgba(255,255,255,.98);border:1px solid #d7e2ed;border-radius:16px;
+  box-shadow:0 16px 42px rgba(16,24,40,.22);color:#172033;
+}
+#grCreditsPanel.open{display:block}
+.gr-credits-head{
+  position:sticky;top:0;z-index:2;background:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 16px 12px;border-bottom:1px solid #e5ebf1;
+}
+.gr-credits-head b{font-size:14px;color:#0b5cab}
+.gr-credits-head small{display:block;margin-top:3px;font-size:9px;color:#667085}
+#grCreditsClose{
+  width:30px;height:30px;border:0;border-radius:8px;background:#eef5fb;
+  color:#0b5cab;font-size:22px;line-height:1;cursor:pointer;
+}
+.gr-credits-body{padding:14px 16px 17px}
+.gr-credits-body section{margin-bottom:15px}
+.gr-credits-body h4{margin:0 0 7px;font-size:11px;color:#0b5cab}
+.gr-credits-body p{margin:3px 0;font-size:9px;line-height:1.45;color:#475467}
+.gr-copy{font-weight:700;color:#344054!important}
+.gr-source{
+  display:grid;grid-template-columns:118px 1fr;gap:8px;
+  padding:6px 0;border-bottom:1px solid #eef1f4;font-size:8.5px;line-height:1.35;
+}
+.gr-source b{color:#344054}.gr-source span{color:#667085}
+.gr-disclaimer{
+  padding:10px 11px;border-radius:10px;background:#f6f9fc;border:1px solid #e5ebf1;
+}
+body.grx-fullscreen #grCreditsBtn,
+body.grx-fullscreen #grCreditsPanel{visibility:hidden!important;pointer-events:none!important}
+@media(max-width:980px){
+  #grCreditsBtn{right:100px!important;top:328px!important}
+  #grCreditsPanel{right:12px!important;left:12px!important;width:auto!important;max-height:70vh}
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-dev-credit{
+  margin-top:10px;text-align:center;font-size:8px;letter-spacing:.2px;
+  color:rgba(220,235,247,.68);
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.brand{
+  min-width:185px!important;
+  max-width:220px!important;
+}
+.grx-brand-main{
+  font-size:25px!important;
+  gap:9px!important;
+}
+.grx-brand-main span{
+  font-weight:900!important;
+  color:#0b5cab!important;
+  letter-spacing:.2px!important;
+}
+.brand small{
+  margin-left:50px!important;
+  font-size:12px!important;
+  line-height:1.05!important;
+  max-width:165px!important;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-dev-section{
+  border-left:3px solid #0b5cab;
+  padding-left:10px;
+}
+.gr-muted{
+  color:#667085!important;
+  font-size:8px!important;
+  line-height:1.45!important;
+}
+.gr-api{
+  display:grid;
+  grid-template-columns:128px 1fr;
+  gap:8px;
+  padding:6px 0;
+  border-bottom:1px solid #eef1f4;
+  font-size:8.5px;
+  line-height:1.35;
+}
+.gr-api code{
+  color:#0b5cab;
+  font-family:Consolas,monospace;
+  font-size:8px;
+  background:#eef6fd;
+  padding:3px 5px;
+  border-radius:5px;
+}
+.gr-api span{color:#667085}
+.gr-legal{
+  margin-bottom:0!important;
+  padding-top:3px;
+}
+.gr-legal p{font-size:8px!important;color:#667085!important}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-risk-score{
+  margin:7px 0 8px;
+  padding:8px 9px;
+  border:1px solid #e1e8ef;
+  border-radius:9px;
+  background:#fff;
+}
+.gr-risk-score>div:first-child{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:9px;
+  color:#344054;
+}
+.gr-risk-score strong{
+  font-size:11px;
+  color:#172033;
+}
+.gr-risk-meter{
+  height:7px;
+  margin-top:6px;
+  border-radius:999px;
+  overflow:hidden;
+  background:linear-gradient(90deg,#2f80ed 0 20%,#f2c94c 20% 40%,#f2994a 40% 60%,#eb5757 60% 80%,#9b51e0 80% 100%);
+}
+.gr-risk-meter span{
+  display:block;
+  height:100%;
+  border-right:3px solid #111;
+  background:rgba(255,255,255,.18);
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-road-audit{
+  margin:8px 0;
+  padding:8px 9px;
+  border-radius:9px;
+  border:1px solid #dce5ef;
+  background:#fff;
+}
+.gr-road-score{
+  margin:6px 0;
+  font-size:9px;
+  color:#344054;
+}
+.gr-road-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3px 8px;
+  font-size:8px;
+  color:#475467;
+}
+.gr-road-grid span{
+  padding:3px 0;
+  border-bottom:1px solid #f0f2f5;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-progress-note{
+  margin-top:7px;
+  padding:7px 9px;
+  border-radius:8px;
+  background:#eef6ff;
+  border:1px solid #cfe2f7;
+  color:#31506c;
+  font-size:8px;
+  line-height:1.4;
+}
+.cargo-route-card{cursor:pointer}
+.cargo-route-card.active{
+  outline:2px solid rgba(11,92,171,.28);
+  background:#f7fbff;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-ira-balance{
+  margin:7px 0 8px;
+  padding:8px 9px;
+  border:1px solid #e2e8f0;
+  border-radius:9px;
+  background:#fff;
+}
+.gr-ira-balance-title{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:8.5px;
+  color:#475467;
+  margin-bottom:6px;
+}
+.gr-ira-vs{
+  display:flex;
+  width:100%;
+  min-height:22px;
+  overflow:hidden;
+  border-radius:7px;
+  background:#edf2f7;
+}
+.gr-ira-low,.gr-ira-high{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  font-size:7.5px;
+  font-weight:700;
+  color:#fff;
+  padding:0 3px;
+}
+.gr-ira-low{background:#2f80ed}
+.gr-ira-high{background:#d75a4a}
+.gr-ira-alert{
+  margin-top:7px;
+  padding:7px 8px;
+  border-radius:8px;
+  background:#fff4e8;
+  border:1px solid #f1d5b9;
+  color:#7a4617;
+  font-size:8px;
+  line-height:1.4;
+}
+
+
+/* ===== BLOQUE SEPARADO ===== */
+
+.gr-route-ira-legend{
+  margin:7px 0 2px;
+  padding:7px 8px;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  background:#fff;
+  font-size:8px;
+  color:#475467;
+}
+.gr-route-ira-legend>b{margin-right:5px}
+.gr-route-ira-legend span{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  margin-right:5px;
+  font-weight:700;
+}
+.gr-route-ira-legend i{
+  width:10px;height:5px;border-radius:2px;display:inline-block;
+}
+.gr-route-ira-legend small{
+  display:block;
+  margin-top:4px;
+  font-size:7px;
+  color:#667085;
+}
+
+
+/* ===== CLIENTES CEMEX ===== */
+.gr-cliente-pin-wrap{background:transparent!important;border:0!important}
+.gr-cliente-pin{position:relative;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0b5cab;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.42)}
+.gr-cliente-pin span{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;left:6px;top:6px}
+.cliente-popup{font:12px/1.45 Arial,sans-serif;color:#173d60;min-width:180px}.cliente-popup b{font-size:12px}.cliente-popup small{color:#667085}
+.gr-clientes-toggle{border:0!important;box-shadow:0 5px 18px rgba(0,0,0,.18)!important;margin-top:76px!important;margin-right:10px!important}
+.gr-clientes-btn{height:38px;border:1px solid #d0d9e2;background:#fff;color:#173d60;border-radius:8px!important;padding:0 10px;display:flex;align-items:center;gap:7px;font:700 11px Arial;cursor:pointer}
+.gr-clientes-btn b{font-size:9px;background:#e8f2fb;padding:3px 5px;border-radius:999px;color:#0b5cab}.gr-clientes-btn.active{box-shadow:inset 3px 0 0 #0b5cab}.gr-clientes-btn.off{opacity:.62}.gr-clientes-pin-mini{color:#0b5cab;font-size:17px;line-height:1}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(11,92,171,.20)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#0b5cab;color:#fff;font-weight:800}
+
+/* Glosario de riesgo patrimonial */
+.gr-glossary-btn{margin-top:7px;width:100%;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 9px;font-weight:700;cursor:pointer;color:#334155}
+.gr-glossary-btn:hover{background:#f8fafc}
+.gr-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:99999;align-items:center;justify-content:center;padding:20px}
+.gr-modal.open{display:flex}
+.gr-modal-card{position:relative;width:min(520px,92vw);background:#fff;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:22px;color:#334155;line-height:1.45}
+.gr-modal-card h3{margin:0 34px 12px 0;color:#0f172a}
+.gr-modal-card p{margin:9px 0}
+.gr-modal-close{position:absolute;right:12px;top:10px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:#64748b}
+.gr-modal-source{font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:10px}
+
+
+/* Clientes CEMEX dentro de Origen/Destino NOM-012 */
+.route-search-wrap{position:relative}
+.route-client-suggestions{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1600;background:#fff;border:1px solid #d7e0ea;border-radius:10px;box-shadow:0 10px 24px rgba(15,23,42,.16);max-height:230px;overflow:auto}
+.route-client-suggestions[hidden]{display:none!important}
+.route-client-option{padding:9px 11px;border-bottom:1px solid #edf2f7;cursor:pointer;font-size:11px;line-height:1.25;color:#1f2937;background:#fff}
+.route-client-option:last-child{border-bottom:0}
+.route-client-option:hover,.route-client-option.active{background:#eef6ff}
+.route-client-option strong{display:block;font-size:11.5px;color:#0b5cab}
+.route-client-option span{display:block;margin-top:2px;color:#667085;font-size:9.5px}
+.route-client-empty{padding:9px 11px;color:#667085;font-size:10px}
+
+/* ===== HOME FINAL · TRAILER + GERENCIAS COMPACTAS ===== */
+.gr-hero{
+  background-image:url("../assets/home-trailer.jpg")!important;
+  background-size:cover!important;
+  background-position:58% center!important;
+}
+.gr-hero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(4,25,45,.72) 0%,rgba(4,25,45,.18) 35%,rgba(4,25,45,.02) 72%,rgba(4,25,45,.18) 100%),
+             linear-gradient(0deg,rgba(3,24,43,.78) 0%,transparent 31%);
+}
+.grx-home-title{position:absolute;z-index:4;left:4.2%;top:5%;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.32)}
+.grx-home-kicker{font-size:10px;letter-spacing:2.2px;font-weight:800;opacity:.88}
+.grx-home-name{font-size:46px;line-height:1;font-weight:900;margin-top:8px}.grx-home-name span{color:#4b8cff}
+.grx-home-sub{font-size:14px;margin-top:8px;opacity:.94}
+.grx-gerencias{left:3.5%!important;right:3.5%!important;bottom:2.2%!important;gap:7px!important;pointer-events:auto!important}
+.grx-g{
+  position:relative!important;height:62px!important;border-radius:9px!important;overflow:hidden!important;
+  align-items:flex-start!important;justify-content:flex-end!important;padding:7px 8px!important;text-align:left!important;
+  background-image:linear-gradient(0deg,rgba(2,28,51,.96) 0%,rgba(2,28,51,.72) 48%,rgba(2,28,51,.12) 100%),var(--thumb)!important;
+  background-size:cover!important;background-position:center!important;border:1px solid rgba(255,255,255,.32)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.20)!important;
+}
+.grx-g b{font-size:8.5px!important;line-height:1.05!important;white-space:normal!important;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.grx-g span{font-size:5.8px!important;line-height:1.12!important;color:#d9ecff!important;white-space:normal!important;margin-top:3px!important}
+@media(max-height:770px){.grx-g{height:54px!important}.grx-home-name{font-size:38px}.grx-home-title{top:3.5%}}
+@media(max-width:980px){.grx-home-title{left:5%;top:5%}.grx-gerencias{display:grid!important;grid-template-columns:repeat(4,1fr)!important;position:absolute!important}.grx-g{height:52px!important}.grx-g:nth-child(n+5){display:none!important}}
+
+
+/* ===== HOME v3 · marca mayor + gerencias más discretas ===== */
+.grx-home-cemex{
+  position:absolute;z-index:6;left:4.1%;top:3.1%;display:flex;align-items:center;gap:12px;
+  color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;
+}
+.grx-home-cemex svg{width:78px;height:47px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.25))}
+.grx-home-cemex strong{font-size:34px;line-height:1;font-weight:900;letter-spacing:-1px}
+.grx-home-title{top:14.2%!important}
+.grx-gerencias{
+  left:6%!important;right:6%!important;bottom:5.2%!important;gap:6px!important;
+}
+.grx-g{
+  height:43px!important;border-radius:7px!important;padding:5px 7px!important;
+  background-image:linear-gradient(0deg,rgba(2,28,51,.96) 0%,rgba(2,28,51,.72) 56%,rgba(2,28,51,.18) 100%),var(--thumb)!important;
+}
+.grx-g b{font-size:7.4px!important}
+.grx-g span{font-size:5.1px!important;margin-top:2px!important}
+.grx-home-credit{
+  position:absolute;z-index:7;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,24,43,.86);border-top:1px solid rgba(255,255,255,.16);color:#dbeafe;
+  font-size:8px;font-weight:600;letter-spacing:.25px;backdrop-filter:blur(3px);
+}
+@media(max-height:770px){
+  .grx-home-cemex{top:2.2%}.grx-home-cemex svg{width:66px;height:40px}.grx-home-cemex strong{font-size:29px}
+  .grx-home-title{top:13%!important}.grx-g{height:38px!important}.grx-gerencias{bottom:5.5%!important}
+}
+@media(max-width:980px){
+  .grx-home-cemex{left:5%}.grx-home-cemex svg{width:62px;height:38px}.grx-home-cemex strong{font-size:27px}
+  .grx-home-title{top:14%!important}.grx-g{height:39px!important}
+}
+
+/* ===== HOME v4 · tráiler protagonista + paleta CEMEX ===== */
+#georiskGate{grid-template-columns:minmax(0,1.52fr) minmax(390px,.48fr)!important;background:#071d33!important}
+.gr-hero{background-size:cover!important;background-position:54% center!important}
+.gr-hero::before{background:linear-gradient(90deg,rgba(3,20,38,.48) 0%,rgba(3,20,38,.10) 38%,rgba(3,20,38,0) 74%),linear-gradient(0deg,rgba(3,20,38,.72) 0%,transparent 25%)!important}
+.gr-login-side{padding:24px!important;background:linear-gradient(180deg,#061c32 0%,#092c4b 100%)!important}
+.gr-card{width:min(100%,430px)!important;padding:30px 30px 24px!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(10,45,76,.97),rgba(7,32,57,.98))!important}
+.gr-card h1 .sc{color:#4b8cff!important}.gr-card h2{font-size:25px!important}.gr-card h1{font-size:42px!important}.gr-card .subtitle{margin-bottom:20px!important}
+.grx-home-cemex{left:3.5%!important;top:3%!important;gap:14px!important}.grx-home-cemex svg{width:92px!important;height:55px!important}.grx-home-cemex strong{font-size:40px!important}
+.grx-home-title{left:3.7%!important;top:15%!important}.grx-home-name{font-size:50px!important}.grx-home-name span{color:#4b8cff!important}
+.grx-gerencias{left:3.5%!important;right:3.5%!important;bottom:5.5%!important;gap:8px!important}
+.grx-g{height:72px!important;border-radius:9px!important;padding:8px 9px!important;background-image:linear-gradient(0deg,rgba(3,26,48,.96) 0%,rgba(3,26,48,.55) 58%,rgba(3,26,48,.06) 100%),var(--thumb)!important}
+.grx-g b{font-size:9px!important}.grx-g span{font-size:6.4px!important;margin-top:3px!important}.grx-home-credit{height:27px!important;font-size:8.5px!important;background:rgba(3,20,38,.9)!important}
+@media(max-height:780px){.grx-g{height:60px!important}.grx-gerencias{bottom:5.8%!important}.grx-home-name{font-size:43px!important}.grx-home-cemex svg{width:82px!important}.grx-home-cemex strong{font-size:35px!important}}
+
+/* Herramientas nuevas: modales ligeros, datos sólo bajo demanda */
+.grx-tool-modal{display:none;position:fixed;inset:0;z-index:25000;background:rgba(4,18,32,.58);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:24px}.grx-tool-modal.open{display:flex}.grx-tool-card{width:min(920px,94vw);max-height:82vh;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.34);color:#18344d}.grx-tool-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #e4ebf1;background:#f8fbfe}.grx-tool-head b{font-size:17px}.grx-tool-head small{display:block;color:#66788a;margin-top:3px}.grx-tool-head button{border:0;background:transparent;font-size:28px;cursor:pointer;color:#60758a}.grx-client-tools{display:flex;gap:12px;align-items:center;padding:14px 18px}.grx-client-tools input{flex:1;height:42px;border:1px solid #cdd9e4;border-radius:10px;padding:0 13px;font-size:13px}.grx-client-tools span{font-size:11px;color:#60758a;white-space:nowrap}.grx-client-list{padding:0 18px 18px;overflow:auto;max-height:58vh}.grx-client-row{display:grid;grid-template-columns:minmax(220px,1fr) 120px 92px 120px;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #edf1f5;font-size:11px}.grx-client-row strong{font-size:12px}.grx-client-row small{color:#718096}.grx-client-row button{border:1px solid #b9cbe0;background:#fff;color:#0b5cab;border-radius:8px;padding:7px 8px;font-weight:700;cursor:pointer}.grx-client-row button.primary{background:#0b5cab;color:#fff;border-color:#0b5cab}.grx-empty{padding:30px;text-align:center;color:#718096}.grx-tabs{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid #e6edf3;overflow:auto}.grx-tabs button{border:0;background:#eef4f8;color:#38536d;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}.grx-tabs button.active{background:#0b5cab;color:#fff}.grx-analysis-body{padding:16px 18px;overflow:auto;max-height:60vh}.grx-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grx-kpi{padding:12px;border:1px solid #dce6ef;border-radius:11px;background:#fbfdff}.grx-kpi small{display:block;color:#718096}.grx-kpi strong{display:block;font-size:18px;margin-top:4px}.grx-alt-svg{width:100%;height:210px;background:#f8fbfe;border:1px solid #e1e9f0;border-radius:12px}.grx-critical-row{display:flex;justify-content:space-between;gap:12px;padding:10px;border-bottom:1px solid #edf1f5}.grx-critical-row button,.grx-save-route{border:0;background:#0b5cab;color:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:700}.grx-save-route{margin-top:14px}.grx-saved-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #edf1f5}.grx-saved-row small{display:block;color:#718096;margin-top:3px}@media(max-width:900px){#georiskGate{grid-template-columns:1fr!important}.gr-login-side{min-height:100vh}.grx-client-row{grid-template-columns:1fr 90px}.grx-client-row .coord{display:none}.grx-kpi-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== V5 FINAL · Home limpio + barra adaptable + glosario de robos ===== */
+.gr-hero{
+  background-image:url("../assets/home-trailer-clean.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+.gr-hero::before{
+  background:linear-gradient(90deg,rgba(4,24,43,.28) 0%,rgba(4,24,43,.08) 34%,rgba(4,24,43,0) 72%),
+             linear-gradient(0deg,rgba(3,22,40,.55) 0%,rgba(3,22,40,0) 28%)!important;
+}
+.grx-home-cemex{top:3.2%!important;left:3.4%!important}
+.grx-home-title{top:15.5%!important;left:3.6%!important}
+.grx-gerencias{left:3.4%!important;right:3.4%!important;bottom:5.2%!important;gap:10px!important}
+.grx-g{height:92px!important;padding:10px 11px!important;border-radius:11px!important}
+.grx-g b{font-size:11px!important}.grx-g span{font-size:7.7px!important;line-height:1.18!important}
+.gr-login-side{padding:20px!important}.gr-card{width:min(100%,400px)!important;padding:26px 27px 22px!important}
+
+/* Barra superior: todo queda dentro del recuadro incluso en laptop */
+.topbar{left:48px!important;right:48px!important;padding:9px 13px!important;gap:10px!important;min-height:66px!important}
+.brand{min-width:245px!important;width:245px!important;font-size:23px!important;flex:0 0 245px!important}
+.brand small{font-size:12px!important;line-height:1.15!important}
+.searchbox{min-width:0!important;gap:7px!important;align-items:center!important}
+.searchbox input{min-width:170px!important;height:48px!important;padding:0 14px!important;font-size:15px!important}
+.searchbox button{height:48px!important;padding:0 13px!important;font-size:14px!important;white-space:nowrap!important;flex:0 0 auto!important}
+#clientsDirectoryBtn,#analysisCenterBtn{padding-left:14px!important;padding-right:14px!important}
+.searchbox .grx-icon{width:18px!important;height:18px!important}
+@media(max-width:1450px){
+  .topbar{left:34px!important;right:34px!important}.brand{min-width:205px!important;width:205px!important;flex-basis:205px!important}
+  .searchbox{gap:5px!important}.searchbox button{padding:0 10px!important;font-size:13px!important}
+  .searchbox input{min-width:145px!important}.grx-map-label{display:none!important}
+}
+@media(max-width:1180px){
+  .brand small{display:none!important}.brand{min-width:155px!important;width:155px!important;flex-basis:155px!important}
+  #mexicoBtn span,#exportBtn span,#homeBtn span{display:none!important}.searchbox button{width:46px!important;padding:0!important;justify-content:center!important}
+  #searchBtn{width:auto!important;padding:0 12px!important}#clientsDirectoryBtn,#analysisCenterBtn{width:auto!important;padding:0 10px!important}
+}
+
+.gr-robbery-legend{margin:10px 0 12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fbfdff}
+.gr-robbery-legend>div{display:grid;grid-template-columns:58px 76px 1fr;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px solid #edf2f7;font-size:12px}
+.gr-robbery-legend>div:last-child{border-bottom:0}.gr-robbery-legend i{display:block;width:52px;border-top:3px dashed var(--c)}.gr-robbery-legend b{color:#253b53}.gr-robbery-legend span{color:#667085}
+
+/* ===== V6 FINAL · HOME aprobado ===== */
+#georiskGate{display:block!important;position:fixed!important;inset:0!important;overflow:hidden!important;background:#061d31!important}
+.gr-hero{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100vh!important;background-image:url("../assets/home-trailer-clean.jpg")!important;background-size:cover!important;background-position:center 53%!important}
+.gr-hero::before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(3,18,32,.48) 0%,rgba(3,18,32,.10) 34%,rgba(3,18,32,0) 62%),linear-gradient(0deg,rgba(3,19,34,.96) 0%,rgba(3,19,34,.78) 20%,rgba(3,19,34,0) 43%)!important;pointer-events:none!important}
+.gr-login-side{position:absolute!important;z-index:10!important;right:2.6%!important;top:4.5%!important;width:min(390px,27vw)!important;min-height:0!important;background:transparent!important;padding:0!important;display:block!important}
+.gr-card{width:100%!important;background:rgba(255,255,255,.97)!important;color:#0b2943!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:14px!important;padding:22px 24px 18px!important;box-shadow:0 18px 50px rgba(0,0,0,.25)!important;backdrop-filter:blur(5px)!important}
+.gr-card .eyebrow{color:#60758a!important}.gr-card h2,.gr-card h1,.gr-card .subtitle{color:#0b2943!important}.gr-card .gr-divider{color:#60758a!important}.gr-card .gr-row,.gr-card .gr-note{color:#52697e!important}
+.grx-home-cemex{z-index:6!important;left:3.1%!important;top:3.4%!important}.grx-home-cemex svg{width:78px!important;height:47px!important}.grx-home-cemex strong{font-size:34px!important}
+.grx-home-title{z-index:6!important;left:3.2%!important;top:15.5%!important}.grx-home-kicker{display:none!important}.grx-home-name{font-size:46px!important}.grx-home-sub{font-size:15px!important;max-width:300px!important}
+.grx-home-features{position:absolute;z-index:6;left:3.2%;right:33%;bottom:22.5%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;color:#fff}
+.grx-home-features>div{display:flex;gap:10px;align-items:flex-start;padding:8px 15px;border-right:1px solid rgba(255,255,255,.28)}.grx-home-features>div:first-child{padding-left:0}.grx-home-features>div:last-child{border-right:0}
+.grx-home-features b{font-size:25px;line-height:1}.grx-home-features span{display:flex;flex-direction:column}.grx-home-features strong{font-size:11px}.grx-home-features small{font-size:8px;line-height:1.25;opacity:.82;margin-top:3px}
+.grx-gerencia-title{position:absolute;z-index:6;left:3.2%;bottom:16.6%;color:#fff;display:flex;flex-direction:column}.grx-gerencia-title strong{font-size:17px}.grx-gerencia-title small{font-size:9px;opacity:.72;margin-top:2px}
+.grx-gerencias{z-index:6!important;left:3.1%!important;right:3.1%!important;bottom:4.2%!important;gap:11px!important;display:grid!important;grid-template-columns:repeat(7,1fr)!important}
+.grx-g{height:92px!important;padding:10px 11px!important;border-radius:9px!important;background-position:center!important;box-shadow:0 5px 18px rgba(0,0,0,.22)!important}.grx-g b{font-size:11px!important}.grx-g span{font-size:7.5px!important}
+.grx-home-credit{z-index:7!important;height:25px!important;font-size:8px!important;background:rgba(2,17,31,.92)!important}
+@media(max-width:1180px){.gr-login-side{width:31vw!important}.grx-home-features{right:35%;bottom:23%}.grx-home-features small{display:none}.grx-g{height:76px!important}.grx-gerencia-title{bottom:15.2%}}
+
+/* ===== V7 HOME EXACTO · referencia aprobada ===== */
+body.gr-locked #georiskGate{
+  display:block!important; position:fixed!important; inset:0!important; overflow:hidden!important;
+  background:#061d31 url('../assets/home-approved-v7.png') center center / cover no-repeat!important;
+}
+body.gr-locked .gr-hero{
+  position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+  min-height:100%!important; background:transparent!important;
+}
+body.gr-locked .gr-hero::before,
+body.gr-locked .gr-hero::after,
+body.gr-locked .grx-home-cemex,
+body.gr-locked .grx-home-title,
+body.gr-locked .grx-home-features,
+body.gr-locked .grx-gerencia-title,
+body.gr-locked .grx-gerencias,
+body.gr-locked .grx-home-credit{display:none!important}
+
+/* El login real se coloca exactamente sobre el login de la maqueta aprobada. */
+body.gr-locked .gr-login-side{
+  position:absolute!important; z-index:20!important; left:72.75%!important; right:auto!important;
+  top:8.8%!important; width:24.1%!important; height:53.5%!important; min-height:0!important;
+  padding:0!important; margin:0!important; background:transparent!important; overflow:visible!important;
+}
+body.gr-locked .gr-card{
+  position:relative!important; width:100%!important; height:100%!important; margin:0!important;
+  padding:0!important; border:0!important; border-radius:0!important; box-shadow:none!important;
+  background:transparent!important; backdrop-filter:none!important; transform:none!important;
+}
+body.gr-locked .gr-card > .eyebrow,
+body.gr-locked .gr-card > h2,
+body.gr-locked .gr-card > h1,
+body.gr-locked .gr-card > .subtitle,
+body.gr-locked .gr-card > .gr-divider,
+body.gr-locked .gr-card > .gr-row,
+body.gr-locked .gr-card > .gr-note{display:none!important}
+body.gr-locked #grLoginForm{position:absolute!important;left:4.7%!important;right:4.7%!important;top:43.8%!important;margin:0!important}
+body.gr-locked .gr-field{height:12.2%!important;min-height:44px!important;margin:0 0 4.4%!important;border:1px solid #d7e0e8!important;border-radius:7px!important;background:rgba(255,255,255,.98)!important;box-shadow:none!important}
+body.gr-locked .gr-field span{color:#70859a!important;margin-left:12px!important}
+body.gr-locked .gr-field input{color:#18344d!important;background:transparent!important;font-size:12px!important}
+body.gr-locked .gr-field input::placeholder{color:#8393a3!important}
+body.gr-locked .gr-main-btn{height:44px!important;margin-top:0!important;border-radius:6px!important;background:#0872d1!important;font-size:12px!important;box-shadow:none!important}
+body.gr-locked #grMsg{display:none!important}
+body.gr-locked .gr-ms{position:absolute!important;left:4.7%!important;right:4.7%!important;top:29.1%!important;width:90.6%!important;height:44px!important;margin:0!important;border:0!important;border-radius:6px!important;background:#0872d1!important;color:#fff!important;font-size:12px!important;box-shadow:none!important}
+body.gr-locked .gr-ms .ms-logo{transform:scale(.78)!important}
+/* ocultar botón regular en pantallas demasiado pequeñas y usar layout funcional compacto */
+@media(max-width:900px), (max-height:600px){
+  body.gr-locked #georiskGate{background-image:none!important;background:#071d33!important;overflow:auto!important}
+  body.gr-locked .gr-hero{display:none!important}
+  body.gr-locked .gr-login-side{position:relative!important;left:auto!important;top:auto!important;width:min(420px,92vw)!important;height:auto!important;margin:7vh auto!important;padding:18px!important}
+  body.gr-locked .gr-card{height:auto!important;background:#fff!important;border-radius:16px!important;padding:24px!important;box-shadow:0 20px 60px rgba(0,0,0,.28)!important}
+  body.gr-locked .gr-card > .eyebrow,body.gr-locked .gr-card > h2,body.gr-locked .gr-card > h1,body.gr-locked .gr-card > .subtitle,body.gr-locked .gr-card > .gr-divider,body.gr-locked .gr-card > .gr-row,body.gr-locked .gr-card > .gr-note{display:block!important;color:#17344d!important}
+  body.gr-locked #grLoginForm,body.gr-locked .gr-ms{position:static!important;width:100%!important;margin-top:14px!important}
+  body.gr-locked .gr-field{height:48px!important;margin-bottom:10px!important}
+}
+
+/* ===== V9 FINAL · HOME LIMPIO (sin UI incrustada en la imagen) ===== */
+body.gr-locked #georiskGate{
+  display:block!important;position:fixed!important;inset:0!important;overflow:hidden!important;
+  background:#061d31!important;
+}
+body.gr-locked .gr-hero{
+  display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  background-image:url('../assets/home-final-clean.png')!important;background-size:cover!important;background-position:center center!important;
+}
+body.gr-locked .gr-hero::before{
+  display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(90deg,rgba(3,18,32,.58) 0%,rgba(3,18,32,.16) 32%,rgba(3,18,32,0) 62%),linear-gradient(0deg,rgba(3,19,34,.96) 0%,rgba(3,19,34,.72) 22%,rgba(3,19,34,0) 43%)!important;
+  pointer-events:none!important;
+}
+body.gr-locked .gr-hero::after{display:none!important}
+body.gr-locked .grx-home-cemex{display:flex!important;z-index:6!important;left:3.1%!important;top:2.7%!important;gap:12px!important}
+body.gr-locked .grx-home-cemex svg{width:86px!important;height:51px!important}
+body.gr-locked .grx-home-cemex strong{font-size:38px!important;color:#fff!important}
+body.gr-locked .grx-home-title{display:block!important;z-index:6!important;left:3.2%!important;top:14.2%!important;color:#fff!important}
+body.gr-locked .grx-home-kicker{display:none!important}
+body.gr-locked .grx-home-name{font-size:48px!important;line-height:1!important}
+body.gr-locked .grx-home-name span{color:#4389ff!important}
+body.gr-locked .grx-home-sub{font-size:16px!important;max-width:330px!important;line-height:1.25!important}
+body.gr-locked .grx-home-features{display:grid!important;z-index:6!important;left:3.2%!important;right:32%!important;bottom:23.3%!important;color:#fff!important}
+body.gr-locked .grx-gerencia-title{display:flex!important;z-index:6!important;left:3.2%!important;bottom:16.8%!important;color:#fff!important}
+body.gr-locked .grx-gerencias{display:grid!important;z-index:6!important;left:3.1%!important;right:3.1%!important;bottom:3.9%!important;grid-template-columns:repeat(7,1fr)!important;gap:10px!important}
+body.gr-locked .grx-g{height:94px!important;border-radius:9px!important;padding:10px 11px!important}
+body.gr-locked .grx-g b{font-size:11px!important} body.gr-locked .grx-g span{font-size:7.5px!important}
+body.gr-locked .grx-home-credit{display:flex!important;z-index:7!important;height:24px!important;font-size:8px!important}
+
+/* Login real: una sola tarjeta HTML; la fotografía no contiene formulario. */
+body.gr-locked .gr-login-side{
+  display:block!important;position:absolute!important;z-index:20!important;right:2.5%!important;left:auto!important;top:5.2%!important;
+  width:min(390px,25.5vw)!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;background:transparent!important;overflow:visible!important;
+}
+body.gr-locked .gr-card{
+  position:relative!important;width:100%!important;height:auto!important;margin:0!important;padding:22px 24px 18px!important;
+  background:rgba(255,255,255,.975)!important;color:#102f4a!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:14px!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.28)!important;backdrop-filter:blur(7px)!important;
+}
+body.gr-locked .gr-card>.eyebrow{display:none!important}
+body.gr-locked .gr-card>h2,body.gr-locked .gr-card>h1,body.gr-locked .gr-card>.subtitle,body.gr-locked .gr-card>.gr-divider,body.gr-locked .gr-card>.gr-row,body.gr-locked .gr-card>.gr-note{display:block!important}
+body.gr-locked .gr-card h2{font-size:21px!important;color:#102f4a!important;margin:0!important}
+body.gr-locked .gr-card h1{font-size:34px!important;color:#102f4a!important;margin:3px 0 5px!important}.gr-card h1 .sc{color:#1877e8!important}
+body.gr-locked .gr-card .subtitle{font-size:11px!important;color:#536b80!important;margin:0 0 14px!important}
+body.gr-locked #grLoginForm{position:static!important;margin:0!important}
+body.gr-locked .gr-field{height:46px!important;min-height:46px!important;margin:0 0 10px!important;border:1px solid #d6e0e8!important;border-radius:8px!important;background:#fff!important}
+body.gr-locked .gr-field input{font-size:12px!important;color:#18344d!important}
+body.gr-locked .gr-main-btn{height:46px!important;margin:4px 0 0!important;border-radius:8px!important;background:#0872d1!important;font-size:12px!important}
+body.gr-locked #grMsg{display:none!important}
+body.gr-locked .gr-divider{margin:13px 0!important;color:#718397!important}.gr-divider:before,.gr-divider:after{background:#d8e1e8!important}
+body.gr-locked .gr-ms{position:static!important;width:100%!important;height:46px!important;margin:0!important;border-radius:8px!important;background:#0872d1!important;color:#fff!important;font-size:12px!important}
+body.gr-locked .gr-row{margin-top:12px!important;color:#536b80!important;font-size:9px!important}
+body.gr-locked .gr-note{margin-top:10px!important;color:#718397!important;font-size:7.5px!important}
+
+/* No existe botón “Ver todas las gerencias” en el Home final. */
+.grx-view-all,.grx-all-gerencias,#allGerenciasBtn{display:none!important}
+
+@media(max-width:1180px){body.gr-locked .gr-login-side{width:29vw!important}.grx-home-features{right:34%!important}.grx-home-features small{display:none!important}.grx-g{height:78px!important}}
+@media(max-width:900px), (max-height:600px){body.gr-locked #georiskGate{overflow:auto!important;background:#071d33!important}body.gr-locked .gr-hero{display:none!important}body.gr-locked .gr-login-side{position:relative!important;right:auto!important;top:auto!important;width:min(420px,92vw)!important;margin:7vh auto!important;padding:18px!important}.grx-home-cemex,.grx-home-title,.grx-home-features,.grx-gerencia-title,.grx-gerencias,.grx-home-credit{display:none!important}}
+
+/* V10 · iconografía de capacidades y paleta CEMEX oficial */
+.grx-home-features .grx-feature-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:10px!important;background:rgba(6,29,49,.34)!important}
+.grx-home-features .grx-feature-icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grx-cemex-logo{color:#0000b3}
+
+/* ============================================================
+   CEMEX · COLOR INSTITUCIONAL
+   Azul oficial solicitado: #0000B3
+   ============================================================ */
+:root{
+  --cemex:#0000b3;
+  --grx-blue:#0000b3;
+}
+
+/* Wordmark CEMEX de la barra superior */
+.brand,
+.grx-brand-main,
+.grx-brand-main span,
+.grx-brand-main b{
+  color:#0000b3!important;
+}
+
+/* Botón Exportar con el mismo azul institucional */
+#exportBtn{
+  background:#0000b3!important;
+  border-color:#0000b3!important;
+  color:#ffffff!important;
+}
+
+#exportBtn:hover:not(:disabled){
+  background:#000099!important;
+  border-color:#000099!important;
+}
+
+/* Cuando aún no hay ruta conserva el azul, pero comunica estado deshabilitado */
+#exportBtn:disabled{
+  background:#0000b3!important;
+  border-color:#0000b3!important;
+  color:#ffffff!important;
+  opacity:.48;
+}
+
+
+/* ============================================================
+   GeoRisk SC · V42 RNC backed route workspace
+   ============================================================ */
+.grx-opsbar{display:flex!important;align-items:center!important;gap:7px!important;overflow:visible!important}
+.grx-route-context{height:48px;min-width:320px;max-width:470px;flex:1 1 420px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #d8e4ef;border-radius:12px;background:linear-gradient(135deg,#f8fbff 0%,#eef6ff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.grx-route-context-icon{width:30px;height:30px;border-radius:9px;background:#0000b3;color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;box-shadow:0 5px 12px rgba(0,0,179,.18)}
+.grx-route-context>span:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.grx-route-context b{font-size:13px;color:#102f50;letter-spacing:.1px}
+.grx-route-context small{font-size:10px;color:#617b92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.grx-data-live{margin-left:auto;white-space:nowrap;font-style:normal;font-size:9px;font-weight:800;color:#0f6c44;background:#e7f7ef;border:1px solid #b8e7d1;border-radius:999px;padding:4px 8px}
+.rnc-source-strip{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 7px}
+.rnc-source-strip span{font-size:7.6px;line-height:1.2;padding:5px 7px;border-radius:999px;background:#edf5ff;border:1px solid #cee0f1;color:#254d70}
+.rnc-match-note{margin:6px 0;padding:7px 8px;border-left:3px solid #1474e8;background:#f3f8fd;border-radius:0 8px 8px 0;color:#587086;font-size:7.6px;line-height:1.35}
+.imt-backed-row{border:1px solid #dce6ef;border-radius:10px;background:#fff;margin:5px 0;overflow:hidden;box-shadow:0 2px 8px rgba(17,45,74,.04)}
+.imt-backed-row summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;background:linear-gradient(180deg,#fff,#f8fbfe)}
+.imt-backed-row summary::-webkit-details-marker{display:none}
+.imt-backed-row summary>span:first-child{display:flex;flex-direction:column;min-width:0}
+.imt-backed-row summary b{font-size:8.5px;color:#123a63}
+.imt-backed-row summary small{font-size:7px;color:#71859a;margin-top:2px;white-space:normal}
+.rnc-match-pill{flex:0 0 auto;border-radius:999px;padding:4px 7px;font-size:6.8px;font-weight:900;text-transform:uppercase;letter-spacing:.2px}
+.rnc-match-pill.ok{color:#0a6b45;background:#e6f8ef;border:1px solid #b8e5d0}
+.rnc-match-pill.warn{color:#956400;background:#fff7dd;border:1px solid #f2d98b}
+.rnc-tech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:7px 9px 5px;border-top:1px solid #e5edf4;background:#fbfdff}
+.rnc-tech-grid span{min-width:0;padding:5px 6px;border-radius:7px;background:#fff;border:1px solid #e3ebf2}
+.rnc-tech-grid small{display:block;color:#7a8ea1;font-size:6.5px;line-height:1.1}
+.rnc-tech-grid b{display:block;color:#173d60;font-size:7.5px;line-height:1.18;margin-top:2px;overflow-wrap:anywhere}
+.rnc-tech-source,.rnc-tech-missing{padding:4px 9px 8px;background:#fbfdff;color:#6b8094;font-size:6.8px;line-height:1.35}
+.rnc-tech-missing{border-top:1px solid #e5edf4;padding-top:8px;color:#8a6500;background:#fffaf0}
+@media(max-width:1280px){.grx-route-context{min-width:245px;flex-basis:300px}.grx-data-live{display:none}.grx-route-context small{max-width:210px}}
+@media(max-width:1020px){.grx-route-context{display:none!important}.rnc-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ============================================================
+   GeoRisk SC · V43 · Buscador limpio + IMT visible
+   ============================================================ */
+.grx-opsbar{flex:1 1 auto!important;min-width:0!important}
+.grx-topbar-empty{flex:1 1 auto;min-width:140px;height:48px}
+.grx-route-context,.grx-route-context-icon,.grx-data-live{display:none!important}
+
+.route-panel{
+  width:370px!important;max-width:370px!important;padding:14px!important;
+  background:rgba(255,255,255,.97)!important;border:1px solid rgba(214,225,235,.95)!important;
+  box-shadow:0 14px 38px rgba(16,43,68,.18)!important
+}
+.route-head-v43{display:flex;align-items:center;gap:10px;margin-bottom:11px;padding:0 2px}
+.route-head-v43 h3{margin:0 0 2px!important;font-size:16px!important;color:#153958}
+.route-head-v43 .route-subtitle{font-size:9px!important;color:#6a8195}
+.route-head-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#0000b3;color:#fff;box-shadow:0 5px 14px rgba(0,0,179,.18)}
+.route-head-icon .grx-icon{width:20px;height:20px}
+
+.route-search-card{border:1px solid #d8e4ef;border-radius:13px;background:#f8fbfe;padding:10px 10px 9px;margin-bottom:9px}
+.route-point-row{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center}
+.route-point{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:10px;font-weight:900;background:#fff;border:2px solid #0000b3;color:#0000b3}
+.route-point-destination{border-color:#e2232e;color:#e2232e}
+.route-point-field{min-width:0}
+.route-point-field .route-label{margin:0 0 3px!important;font-size:8px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.45px;color:#61768a}
+.route-point-field input{height:39px!important;margin:0!important;border-radius:9px!important;border:1px solid #cad8e4!important;background:#fff!important;font-size:11px!important;padding:0 11px!important}
+.route-point-field input:focus{border-color:#0000b3!important;box-shadow:0 0 0 3px rgba(0,0,179,.08)!important;outline:none!important}
+.route-connector-line{display:grid;grid-template-columns:30px 1fr;gap:8px;height:22px;align-items:center}
+.route-connector-line>span{justify-self:center;width:2px;height:22px;background:#c9d6e2}
+.route-connector-line button{justify-self:end;width:28px!important;height:24px!important;min-width:28px!important;padding:0!important;border:1px solid #d5e0e9!important;background:#fff!important;color:#355b78!important;border-radius:7px!important;font-size:14px!important;line-height:1!important}
+.route-search-status{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 8px;padding-top:8px;border-top:1px solid #e3ebf2}
+.route-search-status span{display:inline-flex;align-items:center;gap:5px;font-size:7.5px;font-weight:800;color:#4e6578;background:#fff;border:1px solid #dbe5ed;border-radius:999px;padding:4px 7px}
+.status-dot{width:6px;height:6px;border-radius:50%;display:inline-block}.status-dot-blue{background:#0000b3}.status-dot-green{background:#16a36a}
+.route-actions-v43{display:grid!important;grid-template-columns:1fr 38px!important;gap:7px!important;margin-top:0!important}
+.route-actions-v43 #routeBtn{height:39px!important;background:#0000b3!important;border-color:#0000b3!important;font-weight:900!important}
+.route-actions-v43 .route-clear{width:38px!important;height:39px!important;min-width:38px!important;margin:0!important}
+.route-result-v43{margin-top:8px!important;border-radius:10px!important;padding:9px 10px!important;font-size:9px!important;line-height:1.4!important}
+
+.rnc-route-summary-v43{border:1px solid #bdd4ea!important;border-left:4px solid #0000b3!important;background:#f7fbff!important;padding:10px!important;margin-top:9px!important;border-radius:11px!important}
+.rnc-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rnc-title-row .rnc-title{font-size:11px!important;color:#123e66!important;margin:0!important}
+.rnc-subtitle{font-size:7.8px;color:#647d92;margin-top:2px;line-height:1.3}
+.rnc-live-badge{font-size:7px;font-weight:900;letter-spacing:.5px;color:#fff;background:#0000b3;border-radius:999px;padding:4px 7px}
+.rnc-empty-state{padding:9px;border:1px dashed #bfd0df;border-radius:8px;background:#fff;color:#5d7184;font-size:8.3px;line-height:1.4}
+.rnc-source-strip{gap:6px!important;margin:7px 0!important}.rnc-source-strip span{font-size:8px!important;padding:5px 7px!important}
+.rnc-match-note{font-size:8px!important;margin:7px 0!important}
+.imt-backed-row{margin:7px 0!important;border-radius:9px!important}
+.imt-backed-row summary{padding:9px!important}
+.imt-backed-row summary b{font-size:9.5px!important}.imt-backed-row summary small{font-size:7.8px!important}
+.rnc-match-pill{font-size:7px!important;padding:4px 7px!important}
+.rnc-tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+.rnc-tech-grid span{padding:6px!important}.rnc-tech-grid small{font-size:6.8px!important}.rnc-tech-grid b{font-size:8px!important}
+.rnc-tech-source,.rnc-tech-missing{font-size:7.4px!important;padding:6px 9px 9px!important}
+.rnc-base-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+.rnc-base-stats div{background:#fff;border:1px solid #dbe6ef;border-radius:8px;padding:6px;text-align:center}
+.rnc-base-stats b{display:block;color:#123e66;font-size:10px}.rnc-base-stats small{display:block;margin:1px 0 0!important;font-size:6.7px!important;color:#71879a}
+
+.route-advanced,.route-secondary-sections{margin-top:9px;border:1px solid #dde7ef;border-radius:10px;background:#fff;overflow:hidden}
+.route-advanced>summary,.route-secondary-sections>summary{cursor:pointer;list-style:none;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;color:#173d60;font-size:9px;font-weight:900;background:#f8fafc}
+.route-advanced>summary::-webkit-details-marker,.route-secondary-sections>summary::-webkit-details-marker{display:none}
+.route-advanced>summary small,.route-secondary-sections>summary small{display:inline!important;margin:0!important;font-size:7px!important;font-weight:700!important;color:#7a8d9f!important}
+.route-advanced-body,.route-secondary-body{padding:9px}
+.route-advanced .nom-grid{gap:7px!important}.route-advanced .route-label{font-size:7.4px!important;margin-bottom:3px!important}
+.route-advanced select,.route-advanced input{font-size:8.5px!important}
+.route-method-strip{margin-top:9px;padding:8px 9px;border-radius:9px;background:#eef6ff;border:1px solid #d3e5f5;color:#486379;font-size:7.6px;line-height:1.4}
+.ira-mini-legend-v43{margin-top:9px!important}
+
+@media(max-width:1100px){.route-panel{width:340px!important;max-width:340px!important}.grx-topbar-empty{min-width:40px}.rnc-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* ============================================================
+   GeoRisk SC · V44 FINAL · Barra superior + tooltip IRA/IMT
+   ============================================================ */
+.topbar{
+  display:grid!important;
+  grid-template-columns:minmax(230px,260px) minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:20px!important;
+}
+.grx-opsbar{
+  display:grid!important;
+  grid-template-columns:minmax(190px,1fr) auto!important;
+  align-items:center!important;
+  gap:18px!important;
+  min-width:0!important;
+}
+.grx-topbar-title{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1;
+  padding:2px 12px;
+}
+.grx-topbar-title strong{
+  color:#102f50;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-.5px;
+  white-space:nowrap;
+}
+.grx-topbar-title strong span{color:#0000b3}
+.grx-topbar-title small{
+  margin-top:5px;
+  color:#728398;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.15px;
+  white-space:nowrap;
+}
+.grx-topbar-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+}
+.grx-topbar-actions button{
+  min-width:auto!important;
+  height:48px!important;
+  padding:0 14px!important;
+  border-radius:13px!important;
+}
+.grx-topbar-actions #exportBtn{padding-left:16px!important;padding-right:16px!important}
+.grx-topbar-actions #clientsDirectoryBtn,.grx-topbar-actions #analysisCenterBtn{padding-left:17px!important;padding-right:17px!important}
+
+/* Tooltip combinado: IRA + información IMT visible sobre el mismo tramo */
+.leaflet-tooltip.gr-ira-tooltip-v44{
+  padding:0!important;
+  border:1px solid #d8e2ec!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:#24384b!important;
+  box-shadow:0 8px 24px rgba(16,43,68,.20)!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  overflow:hidden!important;
+  min-width:260px!important;
+  max-width:330px!important;
+}
+.leaflet-tooltip.gr-ira-tooltip-v44:before{display:none!important}
+.gr-ira-tip{padding:10px 11px}
+.gr-ira-tip-title{
+  font-size:14px;
+  font-weight:900;
+  color:#173d60;
+  margin-bottom:5px;
+}
+.gr-ira-tip>div:not(.gr-ira-tip-title):not(.gr-ira-tip-imt){margin-top:2px}
+.gr-ira-tip-imt{
+  margin:8px -2px 0;
+  padding:8px 9px;
+  background:#f1f7ff;
+  border:1px solid #cadff4;
+  border-left:4px solid #0000b3;
+  border-radius:8px;
+  font-size:10px;
+  line-height:1.42;
+}
+.gr-ira-tip-imt>div{margin-top:2px}
+.gr-ira-tip-imt-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 5px!important;
+}
+.gr-ira-tip-imt-head b{color:#103e68;font-size:10.5px}
+.gr-ira-tip-imt-head span{
+  border-radius:999px;
+  padding:2px 6px;
+  background:#e3f6ec;
+  color:#0b7048;
+  border:1px solid #bce6d1;
+  font-size:7px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.35px;
+}
+.gr-ira-tip-imt-missing{background:#fff9ec;border-color:#f0d79a;border-left-color:#e3a11a}
+.gr-ira-tip-imt-missing .gr-ira-tip-imt-head span{background:#fff2c9;color:#8a6200;border-color:#edd48b}
+.gr-ira-tip-source{margin-top:5px!important;padding-top:5px;border-top:1px solid rgba(23,61,96,.11);color:#6b7f92;font-size:8px}
+
+@media(max-width:1350px){
+  .topbar{grid-template-columns:220px minmax(0,1fr)!important;column-gap:10px!important}
+  .grx-opsbar{grid-template-columns:minmax(150px,1fr) auto!important;gap:9px!important}
+  .grx-topbar-title strong{font-size:20px}
+  .grx-topbar-title small{font-size:9px}
+  .grx-topbar-actions{gap:5px}
+  .grx-topbar-actions button{padding-left:10px!important;padding-right:10px!important;font-size:13px!important}
+}
+@media(max-width:1120px){
+  .grx-topbar-title small{display:none}
+  .grx-topbar-title strong{font-size:18px}
+  .grx-topbar-actions #clientsDirectoryBtn,.grx-topbar-actions #analysisCenterBtn{padding-left:10px!important;padding-right:10px!important}
+}
+
+
+/* ===== V45 · CLIENTES EN CLUSTER DESDE BARRA SUPERIOR ===== */
+.grx-topbar-actions #clientsDirectoryBtn{position:relative;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+.grx-topbar-actions #clientsDirectoryBtn.client-cluster-active{background:#eef2ff!important;border-color:#0000b3!important;color:#0000b3!important;box-shadow:0 0 0 2px rgba(0,0,179,.08)}
+.grx-topbar-actions #clientsDirectoryBtn.client-cluster-active::after{content:'';width:7px;height:7px;border-radius:50%;background:#18a558;position:absolute;right:7px;top:7px;box-shadow:0 0 0 2px #fff}
+.grx-topbar-actions #clientsDirectoryBtn.client-cluster-loading{opacity:.72;cursor:wait}
+.gr-cliente-pin-wrap{background:transparent!important;border:0!important}
+.gr-cliente-pin{width:22px!important;height:22px!important;border-width:2px!important}
+.gr-cliente-pin span{width:7px!important;height:7px!important;left:5.5px!important;top:5.5px!important}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(0,0,179,.18)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#0000b3!important;color:#fff!important;font-weight:800!important;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.marker-cluster div{font-family:Arial,sans-serif!important}
+
+
+/* ===== V46 · IRA POR RANGO DE RUTA + ALTERNATIVA OPERATIVA ===== */
+.gr-operational-context{margin:7px 0 5px;padding:7px 8px;border-radius:8px;background:#fff8e8;border:1px solid #efd58f;color:#6f5100;font-size:8px;line-height:1.42}
+.gr-operational-context b{color:#493600}
+
+/* ============================================================
+   GeoRisk SC · V47 · BARRA SUPERIOR COMPACTA
+   Objetivo: mantener la navegación en una sola línea sin cubrir
+   paneles, escala ni controles del mapa.
+   ============================================================ */
+.topbar{
+  top:12px!important;
+  left:54px!important;
+  right:48px!important;
+  height:66px!important;
+  min-height:66px!important;
+  padding:6px 14px!important;
+  border-radius:16px!important;
+  grid-template-columns:230px minmax(0,1fr)!important;
+  column-gap:14px!important;
+  overflow:visible!important;
+}
+.brand{
+  min-width:230px!important;
+  width:230px!important;
+  flex:0 0 230px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  font-size:24px!important;
+  line-height:.95!important;
+}
+.grx-brand-main{gap:8px!important}
+.grx-cemex-logo{width:44px!important;height:34px!important;flex:0 0 44px!important}
+.grx-brand-main span{font-size:25px!important;letter-spacing:.2px!important}
+.brand small{
+  margin:2px 0 0 52px!important;
+  font-size:9.5px!important;
+  line-height:1.05!important;
+  white-space:nowrap!important;
+}
+.grx-opsbar{
+  height:100%!important;
+  display:grid!important;
+  grid-template-columns:minmax(220px,1fr) auto!important;
+  align-items:center!important;
+  gap:14px!important;
+}
+.grx-topbar-title{
+  padding:0 8px!important;
+  min-height:48px!important;
+  justify-content:center!important;
+}
+.grx-topbar-title strong{
+  font-size:30px!important;
+  line-height:.95!important;
+  letter-spacing:-.9px!important;
+}
+.grx-topbar-title small{
+  margin-top:4px!important;
+  font-size:8.5px!important;
+  line-height:1!important;
+}
+.grx-topbar-actions{gap:7px!important;height:100%!important}
+.grx-topbar-actions button,
+#grLogout{
+  height:42px!important;
+  min-height:42px!important;
+  padding:0 12px!important;
+  border-radius:12px!important;
+  font-size:13px!important;
+  gap:6px!important;
+}
+.grx-topbar-actions .grx-icon{width:16px!important;height:16px!important}
+.grx-topbar-actions #exportBtn{padding-left:14px!important;padding-right:14px!important}
+.grx-topbar-actions #clientsDirectoryBtn,
+.grx-topbar-actions #analysisCenterBtn{padding-left:14px!important;padding-right:14px!important}
+#grLogout{
+  position:static!important;
+  width:42px!important;
+  min-width:42px!important;
+  margin:0!important;
+  transform:none!important;
+  background:#fff!important;
+  color:#0000b3!important;
+  border:1px solid #d7dce4!important;
+  box-shadow:none!important;
+  font-size:0!important;
+}
+#grLogout .grx-icon{width:18px!important;height:18px!important}
+
+/* Dejar una franja libre debajo de la barra para los controles del mapa */
+.route-panel{
+  top:90px!important;
+  max-height:calc(100vh - 108px)!important;
+}
+.cemex-origin-count{
+  top:86px!important;
+  padding:5px 10px!important;
+  font-size:10px!important;
+  border-radius:10px!important;
+}
+#grxFullscreenBtn{top:88px!important;right:118px!important}
+#grxSideDock{top:142px!important;right:118px!important}
+.security-control.grx-open{top:142px!important;right:118px!important}
+.info.grx-open{top:232px!important;right:118px!important}
+.elev-scale{top:88px!important}
+
+@media(max-width:1380px){
+  .topbar{left:50px!important;right:38px!important;grid-template-columns:205px minmax(0,1fr)!important;column-gap:8px!important}
+  .brand{min-width:205px!important;width:205px!important;flex-basis:205px!important}
+  .grx-brand-main span{font-size:23px!important}
+  .grx-cemex-logo{width:40px!important;flex-basis:40px!important}
+  .brand small{margin-left:47px!important;font-size:8.8px!important}
+  .grx-opsbar{grid-template-columns:minmax(170px,1fr) auto!important;gap:8px!important}
+  .grx-topbar-title strong{font-size:26px!important}
+  .grx-topbar-actions{gap:5px!important}
+  .grx-topbar-actions button{padding-left:9px!important;padding-right:9px!important;font-size:12px!important}
+  .grx-topbar-actions #clientsDirectoryBtn,.grx-topbar-actions #analysisCenterBtn{padding-left:10px!important;padding-right:10px!important}
+}
+@media(max-width:1160px){
+  .grx-topbar-title small{display:none!important}
+  .grx-topbar-title strong{font-size:23px!important}
+  .topbar{grid-template-columns:185px minmax(0,1fr)!important}
+  .brand{min-width:185px!important;width:185px!important;flex-basis:185px!important}
+  .brand small{display:none!important}
+  .grx-topbar-actions #mexicoBtn span,
+  .grx-topbar-actions #mapFocusBtn span,
+  .grx-topbar-actions #homeBtn span{display:none!important}
+  .grx-topbar-actions #mexicoBtn,
+  .grx-topbar-actions #mapFocusBtn,
+  .grx-topbar-actions #homeBtn{width:42px!important;min-width:42px!important;padding:0!important}
+}
+
+/* ============================================================
+   GeoRisk SC · V48 · RENDIMIENTO + BOTÓN BODEGAS
+   ============================================================ */
+/* El nombre de producto mantiene la mayor jerarquía visual sin aumentar la barra. */
+.grx-topbar-title strong{
+  font-size:36px!important;
+  font-weight:950!important;
+  line-height:.9!important;
+  letter-spacing:-1.2px!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
+}
+.grx-topbar-title strong span{color:#0000b3!important}
+.grx-topbar-title small{font-size:8px!important;letter-spacing:.25px!important}
+
+/* Clientes y bodegas funcionan como toggles de capas del mapa. */
+.grx-topbar-actions #warehousesToggleBtn{
+  position:relative;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+  padding-left:13px!important;
+  padding-right:13px!important;
+}
+.grx-topbar-actions #warehousesToggleBtn.warehouse-layer-active{
+  background:#eef7ff!important;
+  border-color:#0b5cab!important;
+  color:#0b5cab!important;
+  box-shadow:0 0 0 2px rgba(11,92,171,.07);
+}
+.grx-topbar-actions #warehousesToggleBtn.warehouse-layer-active::after{
+  content:'';
+  position:absolute;
+  right:7px;
+  top:7px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#18a558;
+  box-shadow:0 0 0 2px #fff;
+}
+
+/* Evita animaciones costosas cuando hay muchos elementos cartográficos. */
+.leaflet-zoom-animated .marker-cluster,
+.leaflet-marker-pane .gr-cliente-pin-wrap{will-change:auto!important}
+.marker-cluster{transition:none!important}
+
+@media(max-width:1500px){
+  .grx-topbar-title strong{font-size:32px!important}
+  .grx-topbar-actions button{padding-left:9px!important;padding-right:9px!important;font-size:11.5px!important}
+  .grx-topbar-actions #clientsDirectoryBtn,
+  .grx-topbar-actions #warehousesToggleBtn,
+  .grx-topbar-actions #analysisCenterBtn{padding-left:10px!important;padding-right:10px!important}
+}
+@media(max-width:1250px){
+  .grx-topbar-title strong{font-size:28px!important}
+  .grx-topbar-title small{display:none!important}
+  .grx-topbar-actions #mexicoBtn span,
+  .grx-topbar-actions #mapFocusBtn span,
+  .grx-topbar-actions #homeBtn span{display:none!important}
+  .grx-topbar-actions #mexicoBtn,
+  .grx-topbar-actions #mapFocusBtn,
+  .grx-topbar-actions #homeBtn{width:42px!important;min-width:42px!important;padding:0!important}
+}
+
+
+/* ============================================================
+   GeoRisk SC · V49 · Barra contenida + clusters por cercanía CEMEX
+   ============================================================ */
+/* Todo el contenido de navegación queda físicamente dentro de la cabecera. */
+.topbar{
+  top:10px!important;
+  left:58px!important;
+  right:18px!important;
+  height:72px!important;
+  min-height:72px!important;
+  max-height:72px!important;
+  padding:5px 12px!important;
+  border-radius:17px!important;
+  grid-template-columns:240px minmax(0,1fr)!important;
+  column-gap:10px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.brand{
+  min-width:0!important;
+  width:auto!important;
+  max-width:240px!important;
+  height:60px!important;
+  flex-basis:auto!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+.grx-brand-main{height:31px!important;align-items:center!important;gap:7px!important}
+.grx-cemex-logo{width:40px!important;height:30px!important;flex:0 0 40px!important}
+.grx-brand-main span{font-size:25px!important;line-height:1!important;white-space:nowrap!important}
+.brand small{
+  display:block!important;
+  margin:3px 0 0 47px!important;
+  max-width:188px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  font-size:8.2px!important;
+  line-height:1.05!important;
+  white-space:nowrap!important;
+}
+.grx-opsbar{
+  width:100%!important;
+  height:60px!important;
+  min-width:0!important;
+  grid-template-columns:minmax(205px,1fr) auto!important;
+  gap:8px!important;
+  overflow:hidden!important;
+}
+.grx-topbar-title{
+  height:58px!important;
+  min-height:58px!important;
+  padding:0 6px!important;
+  overflow:hidden!important;
+}
+.grx-topbar-title strong{
+  font-size:36px!important;
+  line-height:.9!important;
+  white-space:nowrap!important;
+}
+.grx-topbar-title small{
+  display:block!important;
+  margin-top:5px!important;
+  font-size:8px!important;
+  white-space:nowrap!important;
+}
+.grx-topbar-actions{
+  height:60px!important;
+  max-width:100%!important;
+  gap:5px!important;
+  flex-wrap:nowrap!important;
+  overflow:hidden!important;
+}
+.grx-topbar-actions button,#grLogout{
+  flex:0 0 auto!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 10px!important;
+  border-radius:11px!important;
+  font-size:12px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+.grx-topbar-actions #exportBtn{padding-left:12px!important;padding-right:12px!important}
+.grx-topbar-actions #clientsDirectoryBtn,
+.grx-topbar-actions #warehousesToggleBtn,
+.grx-topbar-actions #analysisCenterBtn{padding-left:11px!important;padding-right:11px!important}
+#grLogout{width:40px!important;min-width:40px!important;padding:0!important}
+/* El contador deja de flotar debajo de la barra; el total ya aparece en el bloque CEMEX. */
+.cemex-origin-count{display:none!important}
+
+/* Controles del mapa arrancan debajo de la cabecera y no compiten con la navegación. */
+.route-panel{top:94px!important;max-height:calc(100vh - 108px)!important}
+#grxFullscreenBtn{top:94px!important}
+#grxSideDock{top:148px!important}
+.elev-scale{top:94px!important}
+
+/* Clientes: color según bodega/origen CEMEX más cercano. */
+.gr-cliente-pin-wrap.gr-cliente-pin-warehouse{background:transparent!important;border:0!important}
+.gr-cliente-pin-wrap.gr-cliente-pin-warehouse .gr-cliente-pin{
+  width:22px!important;height:22px!important;
+  border:3px solid var(--wh-color)!important;
+  background:#fff!important;
+  box-shadow:0 2px 7px rgba(13,42,67,.28)!important;
+}
+.gr-cliente-pin-wrap.gr-cliente-pin-warehouse .gr-cliente-pin span{
+  width:8px!important;height:8px!important;
+  left:4px!important;top:4px!important;
+  background:var(--wh-color)!important;
+  border-radius:50%!important;
+}
+.gr-wh-cluster-wrap{background:transparent!important;border:0!important}
+.gr-wh-cluster{
+  width:100%;height:100%;box-sizing:border-box;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;
+  border:4px solid var(--wh-color);
+  box-shadow:0 3px 11px rgba(9,39,66,.28);
+}
+.gr-wh-cluster span{
+  width:calc(100% - 8px);height:calc(100% - 8px);
+  border-radius:50%;display:grid;place-items:center;
+  background:var(--wh-color);color:#fff;
+  font:800 11px/1 Arial,sans-serif;
+}
+.client-cluster-active{box-shadow:0 0 0 2px rgba(0,0,179,.08)!important}
+
+@media(max-width:1500px){
+  .topbar{grid-template-columns:205px minmax(0,1fr)!important;left:52px!important;right:12px!important}
+  .brand{max-width:205px!important}.grx-brand-main span{font-size:22px!important}.grx-cemex-logo{width:36px!important;flex-basis:36px!important}
+  .brand small{margin-left:43px!important;max-width:160px!important;font-size:7.7px!important}
+  .grx-opsbar{grid-template-columns:minmax(165px,1fr) auto!important;gap:5px!important}
+  .grx-topbar-title strong{font-size:31px!important}
+  .grx-topbar-actions{gap:4px!important}
+  .grx-topbar-actions button{padding-left:8px!important;padding-right:8px!important;font-size:11px!important}
+  .grx-topbar-actions #clientsDirectoryBtn,.grx-topbar-actions #warehousesToggleBtn,.grx-topbar-actions #analysisCenterBtn{padding-left:9px!important;padding-right:9px!important}
+}
+@media(max-width:1260px){
+  .topbar{grid-template-columns:175px minmax(0,1fr)!important}
+  .brand{max-width:175px!important}.brand small{display:none!important}.grx-brand-main span{font-size:20px!important}
+  .grx-topbar-title strong{font-size:27px!important}.grx-topbar-title small{display:none!important}
+  .grx-opsbar{grid-template-columns:minmax(135px,1fr) auto!important}
+  .grx-topbar-actions #mexicoBtn span,.grx-topbar-actions #mapFocusBtn span,.grx-topbar-actions #homeBtn span,.grx-topbar-actions #exportBtn span{display:none!important}
+  .grx-topbar-actions #mexicoBtn,.grx-topbar-actions #mapFocusBtn,.grx-topbar-actions #homeBtn,.grx-topbar-actions #exportBtn{width:40px!important;min-width:40px!important;padding:0!important}
+}
+@media(max-width:1020px){
+  .topbar{grid-template-columns:150px minmax(0,1fr)!important}
+  .brand{max-width:150px!important}.grx-cemex-logo{width:31px!important;flex-basis:31px!important}.grx-brand-main span{font-size:18px!important}
+  .grx-topbar-title strong{font-size:24px!important}
+  .grx-topbar-actions #analysisCenterBtn{font-size:0!important;width:40px!important;min-width:40px!important;padding:0!important}
+  .grx-topbar-actions #analysisCenterBtn::before{content:'A';font-size:12px;font-weight:900}
+}
+\n\n/* ============================================================\n   V50 · ICONO SALIR CONTENIDO EN TOPBAR\n   ============================================================ */\n.grx-topbar-actions{\n  display:flex!important;\n  align-items:center!important;\n  justify-content:flex-end!important;\n  flex-wrap:nowrap!important;\n  overflow:visible!important;\n}\n.grx-topbar-actions #grLogout{\n  position:static!important;\n  display:inline-flex!important;\n  flex:0 0 38px!important;\n  width:38px!important;\n  min-width:38px!important;\n  height:40px!important;\n  min-height:40px!important;\n  padding:0!important;\n  margin:0!important;\n  transform:none!important;\n  border:1px solid #d7dce4!important;\n  border-radius:11px!important;\n  background:#fff!important;\n  color:#0000b3!important;\n  box-shadow:none!important;\n  align-items:center!important;\n  justify-content:center!important;\n  font-size:0!important;\n  visibility:visible;\n}\n.grx-topbar-actions #grLogout.hidden{display:none!important}\n.grx-topbar-actions #grLogout .grx-icon{width:18px!important;height:18px!important}\n.grx-topbar-actions #grLogout:hover{background:#f3f6ff!important;border-color:#0000b3!important}\n\n/* Mantener todos los controles dentro de la cabecera en pantallas medianas. */\n@media (max-width:1500px){\n  .grx-topbar-actions{gap:4px!important}\n  .grx-topbar-actions button{padding-left:8px!important;padding-right:8px!important;font-size:11px!important}\n  .grx-topbar-actions #exportBtn{padding-left:10px!important;padding-right:10px!important}\n  .grx-topbar-actions #clientsDirectoryBtn,\n  .grx-topbar-actions #warehousesToggleBtn,\n  .grx-topbar-actions #analysisCenterBtn{padding-left:9px!important;padding-right:9px!important}\n  .grx-topbar-actions #grLogout{flex-basis:36px!important;width:36px!important;min-width:36px!important}\n}\n
+
+/* ============================================================
+   V51 · CLUSTER CLÁSICO + SERVICIOS EN RUTA
+   ============================================================ */
+/* Se restaura el cluster clásico: sin colores por bodega. */
+.gr-cliente-pin-wrap .gr-cliente-pin{
+  width:22px!important;height:22px!important;
+  border:2px solid #fff!important;
+  background:#0b5cab!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.38)!important;
+}
+.gr-cliente-pin-wrap .gr-cliente-pin span{
+  width:7px!important;height:7px!important;left:5.5px!important;top:5.5px!important;background:#fff!important;
+}
+/* Los estilos V49 de cluster coloreado quedan sin uso al restaurar iconCreateFunction por defecto. */
+
+
+
+/* V51 · priorizar que toda la navegación permanezca dentro de la barra. */
+@media(max-width:1500px){
+  .grx-topbar-actions #mexicoBtn span,
+  .grx-topbar-actions #mapFocusBtn span,
+  .grx-topbar-actions #homeBtn span,
+  .grx-topbar-actions #exportBtn span{display:none!important}
+  .grx-topbar-actions #mexicoBtn,
+  .grx-topbar-actions #mapFocusBtn,
+  .grx-topbar-actions #homeBtn,
+  .grx-topbar-actions #exportBtn{width:40px!important;min-width:40px!important;padding:0!important}
+  .grx-topbar-title strong{font-size:31px!important}
+}
+
+
+/* ===== V52 · LIMPIEZA FINAL DE PORTADA ===== */
+body.gr-locked #georiskGate{
+  background:#061d31!important;
+  isolation:isolate!important;
+}
+body.gr-locked .gr-hero{
+  inset:0!important;
+  min-height:100vh!important;
+  overflow:hidden!important;
+  background:#061d31 url('../assets/home-final-clean.png') center center / cover no-repeat!important;
+}
+/* Evita que estilos históricos/maquetas con texto se filtren por debajo de la fotografía. */
+body.gr-locked #georiskGate::before,
+body.gr-locked #georiskGate::after{content:none!important;display:none!important}
+body.gr-locked .gr-hero{background-repeat:no-repeat!important}
+
+
+/* ===== V53 · Gerencias limpias =====
+   Las miniaturas fueron recortadas para retirar iconos/letras incrustados.
+   Esta capa final evita cualquier residuo visual en el borde inferior. */
+body.gr-locked .grx-g{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background-position:center 42%!important;
+}
+body.gr-locked .grx-g::after{
+  content:""!important;position:absolute!important;z-index:-1!important;left:0!important;right:0!important;bottom:0!important;height:42%!important;
+  background:linear-gradient(180deg,rgba(3,24,43,0) 0%,rgba(3,24,43,.78) 55%,rgba(3,24,43,.96) 100%)!important;
+  pointer-events:none!important;
+}
+body.gr-locked .grx-g b,body.gr-locked .grx-g span{position:relative!important;z-index:2!important;text-shadow:0 1px 4px rgba(0,0,0,.75)!important}
+
+/* CAPUFE V54 */
+.capufe-row{padding:10px 0;border-bottom:1px solid #dde5ee;display:grid;gap:6px}.capufe-row small{color:#667085}.capufe-row select,.capufe-search select,.capufe-search input,#capufeCategory{max-width:100%;padding:7px;border:1px solid #cad5e2;border-radius:6px;background:white;color:#173d60;font:inherit}.capufe-row div{display:flex;align-items:center;justify-content:space-between;gap:8px}.capufe-row button,.capufe-search button{border:0;border-radius:6px;padding:7px;background:#003b71;color:white;cursor:pointer}.capufe-excluded{opacity:.55}.capufe-search{display:grid;gap:7px;padding:12px 0}.capufe-search label{display:grid;gap:5px}.capufe-row select,.capufe-search select{width:100%}.toll-headline label{display:flex;align-items:center;gap:5px}
+
+/* V57 · Portada: textos nativos, fotos 4K y filas sin posiciones superpuestas. */
+body.gr-locked #georiskGate{overflow:auto!important}
+body.gr-locked .gr-hero{
+  position:relative!important;inset:auto!important;min-height:100vh!important;height:auto!important;
+  display:grid!important;grid-template-rows:auto auto minmax(180px,1fr) auto!important;
+  padding:30px 3.1% 0!important;overflow:visible!important;
+}
+body.gr-locked .grx-home-cemex,
+body.gr-locked .grx-home-title{position:relative!important;inset:auto!important;align-self:start!important;max-width:60%!important}
+body.gr-locked .grx-home-title{margin-top:22px!important}
+body.gr-locked .grx-home-lower{position:relative;z-index:6;display:grid;gap:18px;padding:24px 0 16px;min-width:0}
+body.gr-locked .grx-home-features{
+  position:static!important;inset:auto!important;width:66%!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin:0!important;
+}
+body.gr-locked .grx-home-features>div{min-width:0!important;display:flex!important;align-items:flex-start!important;gap:10px!important;padding:0!important;border:0!important}
+body.gr-locked .grx-feature-icon{flex:0 0 38px!important}
+body.gr-locked .grx-home-features span{min-width:0!important}
+body.gr-locked .grx-home-features strong{display:block!important;font-size:14px!important;line-height:1.3!important}
+body.gr-locked .grx-home-features small{display:block!important;font-size:11px!important;line-height:1.45!important;margin-top:4px!important}
+body.gr-locked .grx-gerencia-title{
+  position:static!important;inset:auto!important;display:flex!important;gap:5px!important;margin:5px 0 0!important;
+}
+body.gr-locked .grx-gerencia-title strong{font-size:21px!important;line-height:1.25!important}
+body.gr-locked .grx-gerencia-title small{font-size:12px!important;line-height:1.4!important;margin:0!important;color:#c5d8e9!important}
+body.gr-locked .grx-gerencias{
+  position:static!important;inset:auto!important;width:100%!important;margin:0!important;
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:14px!important;
+}
+body.gr-locked .grx-g{
+  position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+  min-width:0!important;height:auto!important;min-height:160px!important;padding:0!important;
+  background:#0b2940!important;border:1px solid #526c80!important;border-radius:12px!important;
+  overflow:hidden!important;box-shadow:0 8px 24px #0003!important;
+}
+body.gr-locked .grx-g::before{
+  content:"";display:block;position:relative;inset:auto;min-height:100px;flex:1 0 100px;
+  background-image:var(--thumb);background-size:cover;background-position:center;
+}
+body.gr-locked .grx-g::after{content:none!important;display:none!important}
+body.gr-locked .grx-g b{
+  position:relative!important;display:block!important;margin:0!important;padding:12px 12px 4px!important;
+  font-size:14px!important;line-height:1.35!important;color:#fff!important;text-shadow:none!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+body.gr-locked .grx-g span{
+  position:relative!important;display:block!important;margin:0!important;padding:0 12px 13px!important;
+  font-size:11px!important;line-height:1.45!important;color:#cee0ee!important;text-shadow:none!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;min-height:45px!important;
+}
+body.gr-locked .grx-home-credit{
+  position:static!important;inset:auto!important;display:flex!important;justify-content:center!important;align-items:center!important;
+  height:auto!important;min-height:32px!important;width:100%!important;padding:12px 8px 0!important;
+  margin:0!important;font-size:12px!important;line-height:1.5!important;color:#c8d9e8!important;
+  background:transparent!important;border-top:1px solid #ffffff24!important;
+}
+@media(min-width:2200px),(min-resolution:2dppx){body.gr-locked .grx-g::before{background-image:var(--thumb-4k)}}
+@media(min-width:2500px){
+  body.gr-locked .grx-home-lower{gap:28px;padding-bottom:26px}
+  body.gr-locked .grx-g{min-height:260px!important}body.gr-locked .grx-g::before{min-height:170px}
+  body.gr-locked .grx-g b{font-size:22px!important}body.gr-locked .grx-g span{font-size:17px!important;min-height:66px!important}
+  body.gr-locked .grx-gerencia-title strong{font-size:32px!important}body.gr-locked .grx-gerencia-title small,body.gr-locked .grx-home-credit{font-size:18px!important}
+  body.gr-locked .grx-home-features strong{font-size:23px!important}body.gr-locked .grx-home-features small{font-size:17px!important}
+}
+@media(max-width:1280px){
+  body.gr-locked .grx-gerencias{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.gr-locked .grx-g:nth-child(n+5){display:flex!important}
+  body.gr-locked .grx-home-features{width:100%!important}
+  body.gr-locked .grx-home-spacer{min-height:260px}
+}
+@media(max-width:900px){
+  body.gr-locked #georiskGate{display:flex!important;flex-direction:column!important;background:#071d33!important}
+  body.gr-locked .gr-hero{display:grid!important;min-height:auto!important;grid-template-rows:auto auto 30px auto!important;padding:24px 5% 0!important;order:2!important;background:#071d33!important}
+  body.gr-locked .grx-home-cemex,body.gr-locked .grx-home-title{max-width:100%!important}
+  body.gr-locked .grx-home-name{font-size:38px!important}
+  body.gr-locked .grx-home-sub{font-size:14px!important}
+  body.gr-locked .grx-home-spacer{min-height:30px!important}
+  body.gr-locked .gr-login-side{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:min(420px,90%)!important;margin:24px auto 0!important;padding:0!important;order:1!important}
+  body.gr-locked .grx-home-features{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.gr-locked .grx-gerencias{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){body.gr-locked .grx-gerencias{grid-template-columns:1fr!important}}
+body.gr-locked .grx-g{align-items:stretch!important;text-align:left!important}
+body.gr-locked .grx-g::before{width:100%!important}
+@media(min-width:901px) and (max-height:850px){
+  body.gr-locked .gr-hero{grid-template-rows:auto auto minmax(80px,1fr) auto!important}
+  body.gr-locked .grx-home-lower{gap:12px;padding:16px 0 12px}
+  body.gr-locked .grx-g::before{min-height:85px;flex-basis:85px}
+  body.gr-locked .grx-g{min-height:145px!important}
+}
+
+/* V59 · Portada compacta completa, sin barras de desplazamiento. */
+body.gr-locked{overflow:hidden!important}
+body.gr-locked #georiskGate{display:block!important;height:100dvh!important;min-height:0!important;overflow:hidden!important}
+body.gr-locked .gr-home-stage{position:absolute;width:100%;height:100%;transform-origin:top left;overflow:hidden;background:#061d31}
+body.gr-locked .gr-home-stage .gr-hero{
+  display:grid!important;position:relative!important;inset:auto!important;width:100%!important;
+  height:100%!important;min-height:0!important;padding:22px 3.1% 0!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto!important;
+  background:#061d31 url('../assets/home-final-clean.png') center center/cover no-repeat!important;
+}
+body.gr-locked .gr-home-stage .grx-home-spacer{min-height:0!important}
+body.gr-locked .gr-home-stage .grx-home-cemex{display:flex!important;position:relative!important;inset:auto!important;max-width:65%!important}
+body.gr-locked .gr-home-stage .grx-home-cemex svg{width:64px!important;height:40px!important}
+body.gr-locked .gr-home-stage .grx-home-cemex strong{font-size:30px!important}
+body.gr-locked .gr-home-stage .grx-home-title{display:block!important;position:relative!important;inset:auto!important;margin-top:15px!important;max-width:65%!important}
+body.gr-locked .gr-home-stage .grx-home-name{font-size:42px!important}
+body.gr-locked .gr-home-stage .grx-home-sub{font-size:13px!important}
+body.gr-locked .gr-home-stage .grx-home-lower{gap:10px;padding:12px 0 10px;min-height:0}
+body.gr-locked .gr-home-stage .grx-home-features{display:grid!important;width:66%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+body.gr-locked .gr-home-stage .grx-home-features .grx-feature-icon{width:28px!important;height:28px!important;flex:0 0 28px!important}
+body.gr-locked .gr-home-stage .grx-feature-icon svg{width:19px;height:19px}
+body.gr-locked .gr-home-stage .grx-home-features strong{font-size:12px!important;line-height:1.25!important}
+body.gr-locked .gr-home-stage .grx-home-features small{font-size:10px!important;line-height:1.35!important;margin-top:3px!important}
+body.gr-locked .gr-home-stage .grx-gerencia-title{display:flex!important;gap:3px!important;margin:0!important}
+body.gr-locked .gr-home-stage .grx-gerencia-title strong{font-size:17px!important}
+body.gr-locked .gr-home-stage .grx-gerencia-title small{font-size:10px!important}
+body.gr-locked .gr-home-stage .grx-gerencias{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:10px!important}
+body.gr-locked .gr-home-stage .grx-g{display:flex!important;height:132px!important;min-height:0!important;border-radius:9px!important;justify-content:flex-start!important}
+body.gr-locked .gr-home-stage .grx-g::before{height:66px!important;min-height:0!important;flex:0 0 66px!important}
+body.gr-locked .gr-home-stage .grx-g b{font-size:12px!important;line-height:1.2!important;padding:8px 9px 3px!important}
+body.gr-locked .gr-home-stage .grx-g span{font-size:9px!important;line-height:1.3!important;padding:0 9px 7px!important;min-height:0!important}
+body.gr-locked .gr-home-stage .grx-home-credit{display:flex!important;font-size:10px!important;min-height:24px!important;padding:7px 0 0!important}
+body.gr-locked .gr-home-stage .gr-login-side{display:block!important;position:absolute!important;left:auto!important;right:2.5%!important;top:4%!important;width:min(340px,26%)!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+body.gr-locked .gr-home-stage .gr-card{padding:18px!important}
+body.gr-locked .gr-home-stage .gr-card h2{font-size:18px!important}
+body.gr-locked .gr-home-stage .gr-card h1{font-size:29px!important}
+body.gr-locked .gr-home-stage .gr-field{height:40px!important;min-height:40px!important;margin-bottom:8px!important}
+body.gr-locked .gr-home-stage .gr-main-btn,body.gr-locked .gr-home-stage .gr-ms{height:40px!important}

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:peajes": "node tests/peajes.test.mjs && node tests/peajes-integration.cjs && node tests/v55-regressions.cjs && node tests/v58-national-tolls.cjs",
+    "test:ira": "node tests/ira-colors.cjs",
+    "test": "npm run test:ira && npm run test:peajes"
+  }
+}

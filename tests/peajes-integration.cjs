@@ -1,0 +1,31 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+(async()=>{
+const core=await import(require('node:url').pathToFileURL(__dirname+'/../js/peajes.js').href);
+const app=fs.readFileSync(__dirname+'/../js/app.js','utf8');
+const part=app.slice(app.indexOf('// Integración CAPUFE V54.'),app.indexOf('async function drawSelectedCargoRoute(index,origin,destination)'));
+const elements=new Map();const element=id=>{if(!elements.has(id))elements.set(id,{value:id==='nomConfig'?'C3':'',innerHTML:'',textContent:''});return elements.get(id);};
+const box=element('tollSummary');box.querySelector=s=>element(s);box.querySelectorAll=s=>{
+ const attr=s.slice(1,-1),indices=[...box.innerHTML.matchAll(new RegExp(attr+'="(\\d+)"','g'))].map(m=>m[1]);
+ return indices.map(i=>{const el=element(s+i);el.dataset={capufeIndex:i,capufeExclude:i};return el;});
+};
+const document={getElementById:id=>id==='nomConfig'?{value:'C3',addEventListener(){}}:element(id)};
+const ctx=vm.createContext({document,Intl,Date,console,capufeNormalize:core.normalize,capufeAutoResolve:core.autoResolve,capufeProject:core.projectToRoute,capufeCandidates:core.candidates,capufeRate:core.rate,capufeTotal:core.total,NOM012:{C3:{axles:3}},geoRiskRouteOptions:[],geoRiskSelectedRoute:0,latestGeoRiskReport:null,esc:s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),showReportToast:s=>{ctx.toast=s;},renderCargoRouteOptions(){}});
+vm.runInContext(part,ctx);
+ctx.data=JSON.parse(fs.readFileSync(__dirname+'/../data/capufe-tarifas.json'));
+vm.runInContext(`capufeCatalog=data; capufeStatus={ok:true}; route={tolls:[{name:'XOCHITEPEC',cost:null},{name:'Desconocida',cost:null}]};capufeReprice(route);renderCapufeTolls(route);`,ctx);
+assert(box.innerHTML.includes('Peaje parcial'));
+let options=core.candidates(ctx.data,'XOCHITEPEC');
+element('[data-capufe-index]0').onchange({target:{value:options[0].id}});
+assert.equal(vm.runInContext('route.tollCost',ctx),43);
+assert(box.innerHTML.includes('1 pendientes'));
+assert(vm.runInContext('capufeReportHtml(route)',ctx).includes('CUERNAVACA-XOCHITEPEC'));
+element('#capufeCategory').onchange({target:{value:'C5'}});
+assert.equal(vm.runInContext('route.tollCost',ctx),49);
+element('[data-capufe-exclude]1').onclick();
+assert.equal(vm.runInContext('route.tollSummary.complete',ctx),true);
+element('#capufeSearch').oninput({target:{value:'Alpuyeca'}});
+assert(element('#capufeSearchResults').innerHTML.includes('ALPUYECA'));
+element('#capufeSearchResults').value=options[0].id;
+element('#capufeAdd').onclick();assert(ctx.toast.includes('ya está incluido'));
+console.log('Integración: selección de tramo, cambio de ejes, pendientes, exclusión, búsqueda, duplicados y exportación verificados (DOM simulado).');
+})().catch(e=>{console.error(e);process.exit(1)});

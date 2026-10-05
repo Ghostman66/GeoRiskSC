@@ -1,0 +1,7 @@
+{
+  "original": 23728,
+  "conservados": 22869,
+  "fuera_de_mexico_o_coordenadas_invalidas": 859,
+  "criterio": "Punto dentro o sobre el límite terrestre/islas del polígono nacional (geoBoundaries gbOpen MEX ADM0).",
+  "boundarySource": "https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM0/"
+}

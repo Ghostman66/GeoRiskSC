@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEMEX GeoRisk SC V51 | Servicios en ruta</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="./css/styles.css?v=51">
+</head>
+<body class="gr-locked">
+
+  <!-- ======================================================
+       ACCESS / LANDING
+       ====================================================== -->
+
+<div id="georiskGate">
+  <section class="gr-hero" aria-label="GeoRisk SC Centro Sur">
+<div class="grx-home-cemex" aria-label="CEMEX">
+  <svg viewBox="0 0 90 72" aria-hidden="true">
+    <polygon points="8,50 35,12 57,12 31,50" fill="#f22331"/>
+    <polygon points="38,50 65,12 88,12 62,50" fill="#0000b3"/>
+  </svg>
+  <strong>CEMEX</strong>
+</div>
+<div class="grx-home-title">
+  <div class="grx-home-kicker">CEMEX · CADENA DE SUMINISTRO</div>
+  <div class="grx-home-name">GeoRisk <span>SC</span></div>
+  <div class="grx-home-sub">Análisis geoespacial para autotransporte</div>
+</div>
+<div class="grx-home-features" aria-label="Capacidades GeoRisk SC">
+  <div><b class="grx-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L9 7l3 5 2-3 7 10H3z"/><path d="M6 19h12"/></svg></b><span><strong>Relieve (IRA)</strong><small>Análisis del índice de rugosidad del terreno (0–5)</small></span></div>
+  <div><b class="grx-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.8 8.1-7 10-4.2-1.9-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg></b><span><strong>Seguridad</strong><small>Histórico de robos a autotransporte por municipio</small></span></div>
+  <div><b class="grx-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></b><span><strong>Cumplimiento</strong><small>Evaluación con NOM-012-SCT-2-2017</small></span></div>
+  <div><b class="grx-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M3 21h18"/></svg></b><span><strong>Mejores decisiones</strong><small>Rutas más seguras y operaciones más eficientes</small></span></div>
+</div>
+<div class="grx-gerencia-title"><strong>Selecciona una gerencia</strong><small>Accede al análisis geoespacial de tu región</small></div>
+<div class="grx-gerencias" aria-label="Gerencias Centro Sur">
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-peninsula.jpg')"><b>Península</b><span>Campeche · Yucatán · Quintana Roo</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-metro.jpg')"><b>Metro</b><span>CDMX · Zona metropolitana</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-hidalgo.jpg')"><b>Hidalgo</b><span>Hidalgo</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-ver-sur-tab.jpg')"><b>Ver Sur-Tab</b><span>Veracruz · Tabasco</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-chiapas-oaxaca.jpg')"><b>Chiapas-Oaxaca</b><span>Chiapas · Oaxaca</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-puebla-tlaxcala.jpg')"><b>Puebla-Tlaxcala</b><span>Puebla · Tlaxcala</span></div>
+  <div class="grx-g" style="--thumb:url('../assets/gerencia-edomex-morelos.jpg')"><b>Edo Mex-Morelos</b><span>Estado de México · Morelos</span></div>
+</div>
+<div class="grx-home-credit">Desarrollo: Emilio Ortega Oribio</div>
+</section>
+
+  <section class="gr-login-side">
+    <div class="gr-card">
+      <div class="eyebrow">CEMEX · CENTRO SUR</div>
+      <h2>Bienvenido a</h2>
+      <h1>GeoRisk <span class="sc">SC</span></h1>
+      <div class="subtitle">Accede a la plataforma</div>
+
+      <form id="grLoginForm">
+        <div class="gr-field">
+          <span>✉</span>
+          <input id="grEmail" type="email" placeholder="Correo corporativo" required>
+        </div>
+
+        <div class="gr-field">
+          <span>●</span>
+          <input id="grPassword" type="password" placeholder="Contraseña" minlength="4" required>
+        </div>
+
+        <button class="gr-main-btn" type="submit">Iniciar sesión →</button>
+        <div id="grMsg" class="gr-msg"></div>
+      </form>
+
+      <div class="gr-divider">o</div>
+
+      <button id="grMsBtn" class="gr-ms" type="button">
+<span class="ms-logo" aria-hidden="true">
+  <i></i><i></i><i></i><i></i>
+</span>
+<span>Continuar con Microsoft</span></button>
+
+      <div class="gr-row">
+        <label>
+          <input id="grRemember" type="checkbox">
+          Mantener sesión iniciada
+        </label>
+        <span>Acceso restringido</span>
+      </div>
+
+      <div class="gr-note">
+        Demo visual de acceso. Para privacidad real, conectar con Microsoft Entra ID.
+      </div>
+    </div>
+  </section>
+</div>
+
+
+  <!-- ======================================================
+       AUXILIARY TOOLS
+       ====================================================== -->
+<div id="clientsDirectoryModal" class="grx-tool-modal" aria-hidden="true">
+  <div class="grx-tool-card grx-clients-card">
+    <div class="grx-tool-head"><div><b>Directorio de clientes CEMEX</b><small>Consulta bajo demanda · sin cargar miles de pines</small></div><button data-close="clientsDirectoryModal">×</button></div>
+    <div class="grx-client-tools"><input id="clientsDirectorySearch" placeholder="Buscar por nombre o CEMEX ID" autocomplete="off"><span id="clientsDirectoryCount">Cargando catálogo…</span></div>
+    <div id="clientsDirectoryList" class="grx-client-list"><div class="grx-empty">Escribe al menos 2 caracteres para buscar.</div></div>
+  </div>
+</div>
+<div id="analysisCenterModal" class="grx-tool-modal" aria-hidden="true">
+  <div class="grx-tool-card grx-analysis-card">
+    <div class="grx-tool-head"><div><b>Centro de análisis de ruta</b><small>Resumen ejecutivo sin recalcular la ruta</small></div><button data-close="analysisCenterModal">×</button></div>
+    <div class="grx-tabs"><button class="active" data-tab="summary">Resumen</button><button data-tab="ira">IRA</button><button data-tab="alt">Altimetría</button><button data-tab="critical">Puntos críticos</button><button data-tab="saved">Rutas frecuentes</button></div>
+    <div id="analysisCenterBody" class="grx-analysis-body"><div class="grx-empty">Calcula una ruta para habilitar el análisis.</div></div>
+  </div>
+</div>
+
+  <!-- ======================================================
+       MAP WORKSPACE
+       ====================================================== -->
+<div id="map"></div>
+
+<div id="grMapSourceNotice" style="display:none">
+  Mapa base: Esri World Street Map / World Topographic Map. No utiliza tile.openstreetmap.org.
+</div>
+
+<button id="grxFullscreenBtn" type="button" title="Pantalla completa"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+
+<button id="grCreditsBtn" type="button" title="Créditos y fuentes" aria-label="Créditos y fuentes">
+
+<svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"></circle>
+  <path d="M12 10v7"></path><path d="M12 7h.01"></path>
+</svg>
+
+</button>
+
+<div id="grCreditsPanel" aria-hidden="true">
+  <div class="gr-credits-head">
+    <div>
+      <b>GeoRisk SC · Información técnica</b>
+      <small>Créditos, fuentes de datos y servicios utilizados</small>
+    </div>
+    <button id="grCreditsClose" type="button" aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="gr-credits-body">
+    <section class="gr-dev-section">
+      <h4>Crédito de desarrollo</h4>
+      <p><b>Desarrollo e implementación: Emilio Ortega Oribio</b></p>
+      <p>Proyecto de apoyo analítico para Cadena de Suministro · Autotransporte · Centro Sur.</p>
+      <p class="gr-muted">Este crédito reconoce la participación en el desarrollo e integración de la herramienta; no implica propiedad sobre CEMEX, las fuentes públicas, APIs, cartografía, normas o datos de terceros.</p>
+    </section>
+
+    <section>
+      <h4>Fuentes de datos y servicios</h4>
+      <div class="gr-source"><b>Esri</b><span>Mapa base y sombreado de relieve (Hillshade) utilizados para visualización cartográfica.</span></div>
+      <div class="gr-source"><b>OpenStreetMap</b><span>Datos geográficos abiertos utilizados por servicios de consulta y ruteo cuando aplica. Datos sujetos a ODbL y atribución correspondiente.</span></div>
+      <div class="gr-source"><b>OSRM</b><span>Motor de ruteo basado en datos OpenStreetMap para cálculo de rutas de respaldo.</span></div>
+      <div class="gr-source"><b>Overpass API</b><span>Consulta de elementos OpenStreetMap, incluida información de infraestructura vial y referencias de peaje cuando están disponibles.</span></div>
+      <div class="gr-source"><b>Nominatim</b><span>Geocodificación y búsqueda de lugares/direcciones cuando esta función se encuentra habilitada.</span></div>
+      <div class="gr-source"><b>INEGI</b><span>Referencias geográficas y cartográficas oficiales de México; límites administrativos y Red Nacional de Caminos cuando aplica.</span></div>
+      <div class="gr-source"><b>SICT / IMT</b><span>Referencias técnicas de infraestructura carretera y Red Nacional de Caminos.</span></div>
+      <div class="gr-source"><b>CNE · precios de combustibles</b><span>Precios públicos reportados por permisionarios para gasolina y diésel; GeoRisk sólo los muestra cuando existe coincidencia verificable de estación.</span></div>
+      <div class="gr-source"><b>NOM-012-SCT-2-2017</b><span>Referencia normativa para pesos y dimensiones máximas de vehículos de autotransporte.</span></div>
+      <div class="gr-source"><b>SESNSP</b><span>Fuente pública de referencia para información de incidencia delictiva utilizada en la capa de riesgo patrimonial.</span></div>
+    </section>
+
+    <section>
+      <h4>Servicios externos / APIs</h4>
+      <div class="gr-api"><code>Esri ArcGIS REST Tiles</code><span>Cartografía base / topográfica y apoyo de relieve.</span></div>
+      <div class="gr-api"><code>OSRM HTTP API</code><span>Ruteo y alternativas de recorrido.</span></div>
+      <div class="gr-api"><code>Overpass API</code><span>Consulta de objetos y atributos de OpenStreetMap.</span></div>
+      <div class="gr-api"><code>Nominatim</code><span>Búsqueda y geocodificación.</span></div>
+      <p class="gr-muted">La herramienta evita presentar estos servicios como propios. Cada proveedor conserva sus términos, licencias, políticas de uso y disponibilidad.</p>
+    </section>
+
+    <section class="gr-disclaimer">
+      <h4>Alcance de la información</h4>
+      <p>GeoRisk SC integra información pública, referencias normativas y servicios externos para fines de visualización y apoyo analítico. La disponibilidad, precisión y actualización dependen de cada fuente.</p>
+      <p><b>Para decisiones operativas deben validarse rutas, restricciones, peajes, clasificación carretera, seguridad y cumplimiento NOM-012 con la fuente oficial vigente.</b></p>
+    </section>
+
+    <section class="gr-legal">
+      <h4>Atribuciones</h4>
+      <p>Las marcas, nombres, cartografía, bases de datos, APIs y demás contenidos de terceros pertenecen a sus respectivos titulares. CEMEX y sus elementos de identidad corporativa se muestran únicamente dentro del contexto del proyecto.</p>
+    </section>
+  </div>
+</div>
+
+<div class="gr-credits-body">
+    <section>
+      <h4>Desarrollo</h4>
+      <p><b>Desarrollado por Emilio Ortega Oribio</b></p>
+      <p>Cadena de Suministro · Autotransporte · Centro Sur</p>
+      <p class="gr-copy"></p>
+    </section>
+
+    <section>
+      <h4>Fuentes de información y servicios</h4>
+      <div class="gr-source"><b>OpenStreetMap</b><span>Cartografía base y datos viales abiertos.</span></div>
+      <div class="gr-source"><b>OSRM</b><span>Motor de ruteo utilizado en el modo público de respaldo.</span></div>
+      <div class="gr-source"><b>Overpass API / OpenStreetMap</b><span>Consulta de objetos geográficos disponibles, incluyendo referencias de peaje cuando existen en OSM.</span></div>
+      <div class="gr-source"><b>Nominatim / OpenStreetMap</b><span>Búsqueda y geocodificación de lugares y direcciones.</span></div>
+      <div class="gr-source"><b>INEGI</b><span>Referencias geográficas, límites y Red Nacional de Caminos cuando aplica.</span></div>
+      <div class="gr-source"><b>SICT / IMT</b><span>Referencia carretera, Red Nacional de Caminos y marco técnico de transporte.</span></div>
+      <div class="gr-source"><b>NOM-012-SCT-2-2017</b><span>Referencia normativa para pesos y dimensiones vehiculares.</span></div>
+      <div class="gr-source"><b>SESNSP</b><span>Referencia para información pública de incidencia delictiva utilizada por la capa patrimonial.</span></div>
+      <div class="gr-source"><b>Esri</b><span>Hillshade / sombreado de relieve utilizado como apoyo cartográfico cuando está disponible.</span></div>
+    </section>
+
+    <section class="gr-disclaimer">
+      <h4>Nota de uso</h4>
+      <p>GeoRisk SC integra fuentes públicas y servicios externos como apoyo analítico. La disponibilidad, cobertura y actualización dependen de cada proveedor. La información de rutas, peajes, riesgo y NOM-012 debe validarse con la fuente oficial correspondiente antes de una decisión operativa.</p>
+    </section>
+  </div>
+</div>
+
+<div id="grxSideDock" aria-label="Herramientas laterales">
+  <button id="grxRiskBtn" type="button" title="Capas de riesgo"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></button>
+  <button id="grxInfoBtn" type="button" title="Información de ubicación"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7"/><path d="M12 7h.01"/></svg></button>
+</div>
+<div class="cemex-origin-count">58 orígenes CEMEX cargados</div>
+<div id="securityControl" class="security-control">
+  <div class="security-title">Capas de riesgo</div>
+  <label><input id="toggleRobbery" type="checkbox"> Riesgo de robo a transportista</label>
+  <div class="security-note">Robo: SESNSP · polígonos de referencia INEGI · sin cubrir relieve</div>
+  <button id="robberyGlossaryBtn" class="gr-glossary-btn" type="button">ⓘ Glosario de robos</button>
+  
+<details class="rnc-config" style="display:none!important">
+  <summary>Información carretera · RNC / IMT</summary>
+  <div class="security-note">
+    Fuente vial de referencia: Red Nacional de Caminos · INEGI / IMT.
+    GeoRisk funciona en modo de respaldo cuando el servicio oficial no está conectado.
+  </div>
+</details>
+<!-- Compatibilidad interna: no mostrar credenciales al usuario -->
+<div style="display:none!important" aria-hidden="true">
+  <input id="sakbeToken" type="password" autocomplete="off">
+  <button id="saveSakbeToken" type="button"></button>
+  <button id="getSakbeToken" type="button"></button>
+  <div id="sakbeStatus"></div>
+</div>
+
+</div>
+
+<div id="robberyGlossary" class="gr-modal" role="dialog" aria-modal="true" aria-labelledby="robberyGlossaryTitle">
+  <div class="gr-modal-card">
+    <button id="robberyGlossaryClose" class="gr-modal-close" type="button" aria-label="Cerrar">×</button>
+    <h3 id="robberyGlossaryTitle">Glosario · riesgo de robo a transportista</h3>
+    <p><b>Qué representa:</b> referencia territorial de incidencia de robo a transportista basada en información pública SESNSP y polígonos INEGI.</p>
+    <p><b>Cómo leer las líneas punteadas:</b> el contorno punteado delimita la zona geográfica asociada al nivel histórico de incidencia. El color de la línea indica la categoría relativa:</p>
+    <div class="gr-robbery-legend">
+      <div><i style="--c:#d7dde2"></i><b>Muy bajo</b><span>Incidencia histórica relativa muy baja.</span></div>
+      <div><i style="--c:#d89aa1"></i><b>Bajo</b><span>Incidencia histórica relativa baja.</span></div>
+      <div><i style="--c:#b85a66"></i><b>Medio</b><span>Incidencia histórica relativa intermedia.</span></div>
+      <div><i style="--c:#8f3145"></i><b>Alto</b><span>Incidencia histórica relativa elevada.</span></div>
+      <div><i style="--c:#5b1d2b"></i><b>Muy alto</b><span>Mayor exposición histórica relativa dentro de la escala.</span></div>
+    </div>
+    <p><b>Importante:</b> las líneas representan límites de referencia y exposición histórica; no significan que el robo ocurra sobre la línea ni predicen que ocurrirá un evento. No sustituyen inteligencia de seguridad, monitoreo operativo o validación oficial.</p>
+    <p><b>Lectura en ruta:</b> úsalo como contexto complementario junto con IRA, tipo de vialidad, NOM-012 y condiciones operativas.</p>
+    <p class="gr-modal-source">Fuente indicada en la herramienta: SESNSP · referencia geográfica INEGI.</p>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="grx-brand-main">
+<svg class="grx-cemex-logo" viewBox="0 0 90 72" aria-hidden="true">
+  <polygon points="8,50 35,12 57,12 31,50" fill="#f22331"/>
+  <polygon points="38,50 65,12 88,12 62,50" fill="#0000b3"/>
+</svg>
+<span>CEMEX</span></div><small>Autotransporte · Relieve y operación · 58 orígenes</small>
+  </div>
+
+  <div class="searchbox grx-opsbar">
+    <div class="grx-topbar-title" aria-label="GeoRisk SC">
+      <strong>GeoRisk <span>SC</span></strong>
+      <small>Seguridad y análisis de rutas</small>
+    </div>
+    <nav class="grx-topbar-actions" aria-label="Acciones principales">
+    <button id="mexicoBtn" class="secondary"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 3.5 5.2 3.5 8S14.5 17.5 12 20c-2.5-2.5-3.5-5.2-3.5-8S9.5 6.5 12 4z"/></svg><span>México</span></button>
+    <button id="mapFocusBtn" class="secondary" title="Ocultar paneles temporalmente"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span class="grx-map-label">Mapa</span></button>
+    <button id="exportBtn" disabled title="Calcula una ruta para habilitar el reporte"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Exportar</span></button>
+    <button id="homeBtn" class="secondary"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span>Inicio</span></button>
+    <button id="clientsDirectoryBtn" class="secondary" title="Mostrar clientes CEMEX agrupados en clusters" aria-pressed="false"><span>Clientes</span></button>
+    <button id="warehousesToggleBtn" class="secondary warehouse-layer-active" title="Ocultar bodegas / orígenes CEMEX" aria-pressed="true"><span>Bodegas</span></button>
+    <button id="servicesToggleBtn" class="secondary" title="Mostrar gasolineras cercanas a la ruta" aria-pressed="false"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M6 3h8v17H6z"/><path d="M8 6h4v4H8z"/><path d="M14 7h2l2 2v7c0 1.2.8 2 2 2"/><path d="M14 14h2"/></svg><span>Servicios</span></button>
+    <button id="analysisCenterBtn" class="secondary" title="Centro de análisis de ruta"><span>Análisis</span></button>
+    <button id="grLogout" class="secondary hidden" type="button" title="Cerrar sesión" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><path d="M10 5H5v14h5"/><path d="M13 8l4 4-4 4"/><path d="M8 12h9"/></svg>
+    </button>
+    </nav>
+  </div>
+</div>
+
+<aside class="info">
+  <h2 id="title">Zona Metropolitana del Valle de México</h2>
+  <p>Haz clic en el mapa o utiliza el panel de ruta para analizar un recorrido.</p>
+
+  <div class="metric"><span>Latitud</span><strong id="lat">—</strong></div>
+  <div class="metric"><span>Longitud</span><strong id="lng">—</strong></div>
+  <div class="metric"><span>Altitud</span><strong id="elev">—</strong></div>
+  <div class="metric"><span>Ubicación</span><strong id="place">—</strong></div>
+
+  <div class="status">
+    <span class="dot"></span>
+    <span id="status">Analizando altitud visible…</span>
+  </div>
+</aside>
+
+<aside class="legend">
+  <h3>Altitud / relieve dinámico · México</h3>
+  <p>La escala se recalibra automáticamente según la zona visible.</p>
+
+  <div class="bar"></div>
+  <div class="scale-labels">
+    <span>Baja</span><span>Media</span><span>Alta</span>
+  </div>
+
+  <div class="range-line">
+    <span id="legendMin">— m</span>
+    <span id="legendMax">— m</span>
+  </div>
+
+  <div class="ira">
+    <strong>IRA:</strong> referencia de glosario; no controla la colorimetría.
+  </div>
+</aside>
+
+<div class="elev-scale" id="elevScale"></div>
+
+<!-- Panel principal de búsqueda y análisis de ruta -->
+<aside class="route-panel">
+  <div class="route-head route-head-v43">
+    <div class="route-head-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="grx-icon"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h5a3 3 0 013 3v2a3 3 0 01-3 3H9a3 3 0 00-3 3v1"/></svg>
+    </div>
+    <div>
+      <h3>Planeación de ruta</h3>
+      <span class="route-subtitle">Origen → destino · IRA · NOM-012 · Tramos IMT</span>
+    </div>
+  </div>
+
+  <section class="route-search-card" aria-label="Buscador de ruta">
+    <div class="route-point-row">
+      <span class="route-point route-point-origin">A</span>
+      <div class="route-point-field">
+        <label class="route-label" for="routeOrigin">Origen</label>
+        <div class="route-search-wrap">
+          <input id="routeOrigin" placeholder="Bodega, cliente o dirección de origen" autocomplete="off">
+          <div id="routeOriginSuggestions" class="route-client-suggestions" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-connector-line"><span></span><button id="routeSwapBtn" type="button" title="Intercambiar origen y destino" aria-label="Intercambiar origen y destino">⇅</button></div>
+
+    <div class="route-point-row">
+      <span class="route-point route-point-destination">B</span>
+      <div class="route-point-field">
+        <label class="route-label" for="routeDestination">Destino</label>
+        <div class="route-search-wrap">
+          <input id="routeDestination" placeholder="Bodega, cliente o dirección de destino" autocomplete="off">
+          <div id="routeDestinationSuggestions" class="route-client-suggestions" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-search-status">
+      <span><i class="status-dot status-dot-blue"></i>Red vial IMT cargada</span>
+      <span><i class="status-dot status-dot-green"></i>Velocidad ≤ 80 km/h</span>
+    </div>
+
+    <div class="route-actions route-actions-v43">
+      <button id="routeBtn"><svg viewBox="0 0 24 24" class="grx-icon" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h5a3 3 0 013 3v2a3 3 0 01-3 3H9a3 3 0 00-3 3v1"/></svg><span>Calcular ruta</span></button>
+      <button id="routeClearBtn" class="route-clear" title="Borrar ruta" aria-label="Borrar ruta">×</button>
+    </div>
+  </section>
+
+  <div id="routeResult" class="route-result route-result-v43">
+    Define origen y destino para calcular el recorrido y su participación IRA.
+  </div>
+
+  <!-- IMT queda inmediatamente debajo del resultado para que siempre sea visible al analizar una ruta. -->
+  <div id="rncRouteSummary" class="rnc-route-summary rnc-route-summary-v43">
+    <div class="rnc-title-row">
+      <div>
+        <div class="rnc-title">Tramos IMT · Red Nacional de Caminos</div>
+        <div class="rnc-subtitle">Datos técnicos respaldados directamente por <b>red_vial.csv</b></div>
+      </div>
+      <span class="rnc-live-badge">IMT</span>
+    </div>
+    <div class="rnc-empty-state">Calcula una ruta para mostrar los tramos, código, tipo vial, velocidad, carriles, ancho, peaje y condición.</div>
+  </div>
+
+  <details class="route-advanced" open>
+    <summary><span>Vehículo y NOM-012</span><small>Configuración operativa</small></summary>
+    <div class="route-advanced-body">
+      <div class="nom-grid">
+        <div>
+          <label class="route-label">Configuración</label>
+          <select id="nomConfig">
+            <option value="C2">C2 · Rabón / camión 2 ejes</option>
+            <option value="C3_10">C3 · Torton 3 ejes / 10 llantas</option>
+            <option value="C3_8">C3 · 3 ejes / 8 llantas</option>
+            <option value="T2S1">T2-S1</option>
+            <option value="T2S2">T2-S2</option>
+            <option value="T3S1">T3-S1</option>
+            <option value="T3S2" selected>T3-S2 · Tráiler</option>
+            <option value="T2S3">T2-S3</option>
+            <option value="T3S3">T3-S3 · Tráiler</option>
+            <option value="T3S2R4">T3-S2-R4 · Doble articulado</option>
+          </select>
+        </div>
+        <div>
+          <label class="route-label">Tipo de camino</label>
+          <select id="roadClass">
+            <option value="">Definir</option>
+            <option value="ETA">ET / A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nom-grid nom-grid-4">
+        <div><label class="route-label">PBV (t)</label><input id="vehiclePBV" type="number" min="0" step="0.1" placeholder="46.0"></div>
+        <div><label class="route-label">Ancho (m)</label><input id="vehicleWidth" type="number" min="0" step="0.01" value="2.60"></div>
+        <div><label class="route-label">Alto (m)</label><input id="vehicleHeight" type="number" min="0" step="0.01" value="4.25"></div>
+        <div><label class="route-label">Largo (m)</label><input id="vehicleLength" type="number" min="0" step="0.1" placeholder="23.0"></div>
+      </div>
+
+      <div id="nomResult" class="nom-result">Selecciona el tipo de camino e ingresa el PBV real para comparar contra la NOM-012.</div>
+
+      <div class="nom-policy-box">
+        <div class="nom-policy-title">Criterio de ruteo NOM-012</div>
+        <select id="nomRoutePolicy">
+          <option value="compatible" selected>Priorizar vialidades compatibles NOM-012</option>
+          <option value="quota">Preferir cuota compatible</option>
+          <option value="free">Preferir libre compatible</option>
+          <option value="shortest">Menor distancia entre las compatibles</option>
+        </select>
+        <div class="nom-policy-note">GeoRisk prioriza alternativas compatibles con la configuración seleccionada.</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="route-secondary-sections">
+    <summary><span>Alternativas y peajes</span><small>Información complementaria</small></summary>
+    <div class="route-secondary-body">
+      <div id="cargoRouteOptions" class="cargo-route-options">
+        <div class="rnc-title">Rutas para vehículo de carga</div>
+        <div class="rnc-body">Calcula una ruta para mostrar las alternativas disponibles.</div>
+      </div>
+      <div id="tollSummary" class="toll-summary">
+        <div class="rnc-title">Casetas / peajes</div>
+        <div class="rnc-body">Las tarifas sólo se muestran cuando existe una fuente disponible.</div>
+      </div>
+      <div id="servicesSummary" class="toll-summary gr-services-summary">
+        <div class="rnc-title">Servicios / combustible</div>
+        <div class="rnc-body">Calcula una ruta y activa <b>Servicios</b> para mostrar gasolineras cercanas a sus tramos.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="route-method-strip">
+    <b>GeoRisk SC:</b> el relieve/IRA se representa sobre la geometría de ruta. Los atributos IMT se toman de red_vial.csv mediante código, nombre normalizado y tipo vial; no se inventan datos cuando la coincidencia no alcanza confianza suficiente.
+  </div>
+
+  <div class="ira-mini-legend ira-mini-legend-v43">
+    <span><i class="ira0"></i>0 Muy baja</span><span><i class="ira1"></i>1 Baja</span><span><i class="ira2"></i>2 Media</span>
+    <span><i class="ira3"></i>3 Alta</span><span><i class="ira4"></i>4 Muy alta</span><span><i class="ira5"></i>5 Crítica</span>
+  </div>
+</aside>
+
+  <!-- Runtime dependencies -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>if(!window.L){document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\\/script>')}</script>
+
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>if(window.L && !L.markerClusterGroup){document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"><\/script>')}</script>
+
+  <script type="module" src="./js/app.js?v=51"></script>
+</body>
+</html>

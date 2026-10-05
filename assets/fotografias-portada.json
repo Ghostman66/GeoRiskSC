@@ -1,0 +1,79 @@
+[
+  {
+    "region": "peninsula",
+    "author": "Jan Bachor",
+    "place": "Cancún",
+    "source": "https://unsplash.com/photos/yHPKC4BdAPY",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-peninsula-3840.jpg",
+      "1280": "gerencia-peninsula-1280.jpg"
+    }
+  },
+  {
+    "region": "metro",
+    "author": "Angel Maldonado",
+    "place": "Ángel de la Independencia, CDMX",
+    "source": "https://unsplash.com/photos/Hpm_taKZ9ck",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-metro-3840.jpg",
+      "1280": "gerencia-metro-1280.jpg"
+    }
+  },
+  {
+    "region": "hidalgo",
+    "author": "David Liceaga",
+    "place": "Hidalgo",
+    "source": "https://unsplash.com/photos/bABgwhNfqsI",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-hidalgo-3840.jpg",
+      "1280": "gerencia-hidalgo-1280.jpg"
+    }
+  },
+  {
+    "region": "ver-sur-tab",
+    "author": "Tomas Martinez",
+    "place": "Veracruz",
+    "source": "https://unsplash.com/photos/8BI8kq5Wn0s",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-ver-sur-tab-3840.jpg",
+      "1280": "gerencia-ver-sur-tab-1280.jpg"
+    }
+  },
+  {
+    "region": "chiapas-oaxaca",
+    "author": "Crisoforo Gaspar Hernandez",
+    "place": "San Bartolomé Loxicha, Oaxaca",
+    "source": "https://unsplash.com/photos/7myDRDBmge8",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-chiapas-oaxaca-3840.jpg",
+      "1280": "gerencia-chiapas-oaxaca-1280.jpg"
+    }
+  },
+  {
+    "region": "puebla-tlaxcala",
+    "author": "Alexander Schimmeck",
+    "place": "Cholula, Puebla",
+    "source": "https://unsplash.com/photos/O8JJ72b4a1Y",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-puebla-tlaxcala-3840.jpg",
+      "1280": "gerencia-puebla-tlaxcala-1280.jpg"
+    }
+  },
+  {
+    "region": "edomex-morelos",
+    "author": "Enrique Amaya",
+    "place": "Tepoztlán, Morelos",
+    "source": "https://unsplash.com/photos/hMY8Ceemj4w",
+    "license": "https://unsplash.com/license",
+    "versions": {
+      "3840": "gerencia-edomex-morelos-3840.jpg",
+      "1280": "gerencia-edomex-morelos-1280.jpg"
+    }
+  }
+]
