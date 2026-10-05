@@ -4637,9 +4637,8 @@ window.addEventListener('resize',()=>{
     sessionStorage.getItem('georisk_sc_user') ||
     localStorage.getItem('georisk_sc_user');
 
-  if(saved){
-    enter(saved);
-  }
+    enter('public');
+  
 })();
 
 
