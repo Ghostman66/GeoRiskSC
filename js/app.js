@@ -22,10 +22,7 @@ import {normalize as capufeNormalize,candidates as capufeCandidates,rate as capu
 //  fetch('./data/robbery-states.json').then(r=>r.json())
 // ]);
 
-const cemexSitesData =
-await fetch('/data/cemex-sites.json')
-.then(r => r.json());
-
+const cemexSitesData = [];
 const robberyData = {
 rates:{},
 names:{}
